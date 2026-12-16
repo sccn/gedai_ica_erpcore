@@ -1,0 +1,9 @@
+dataset: nm000132 (ERP CORE), https://github.com/nemarDatasets/nm000132
+commit: 289b03612d5fa32856ecfb2b38860be6ca4888fa
+downloaded: 2026-11-26T18:46:22Z on the compute server
+git-annex: git-annex version: 8.20210223
+files present: 641 of 641
+missing: 0
+fsck failures: 0
+size on disk: 18G
+recordings (.set): 240

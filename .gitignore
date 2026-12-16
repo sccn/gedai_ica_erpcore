@@ -1,0 +1,19 @@
+.DS_Store
+.venv/
+temp/
+.context/
+__pycache__/
+*.pyc
+data/
+derivatives/
+*.set
+*.fdt
+*.mat
+*.h5
+*.npy
+*.npz
+
+# LaTeX build files
+paper/main.log
+paper/main.blg
+paper/main.aux

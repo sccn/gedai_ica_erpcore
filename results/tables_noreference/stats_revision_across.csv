@@ -1,0 +1,4 @@
+analysis,score,n_seeds,n_experiments_gedai_higher,n_experiments,n_participants,n_values,mean_difference,ci_low,ci_high,p_mean_difference,p_experiment,converged
+one seed,eegnet,1,2,7,40,248,-0.00392581,-0.00961357,0.00176195,0.176117,0.564283,True
+no seed,sliding,1,3,7,40,248,-0.00235303,-0.00474332,3.72572e-05,0.0536795,0.00157004,True
+five seeds,eegnet,5,3,7,40,248,-0.00385839,-0.00853773,0.000820956,0.106072,0.00064634,True

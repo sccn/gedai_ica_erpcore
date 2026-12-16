@@ -1,0 +1,11 @@
+# Python packages of the environment of EEGPrep, which reads the cleaned recordings,
+# cuts the epochs and removes the baseline (docs/decisions.md, December 11, 2026).
+# Python itself is 3.12. EEGPrep 0.5.0 needs Python 3.12 and NumPy 2.1 or later, so it
+# cannot live in the environment of the decoders (env/requirements_decoding.txt).
+# Installed on the compute server by code/setup_python_env.sh.
+eegprep==0.5.0
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+joblib==1.6.0
+h5py==3.16.0

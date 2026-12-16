@@ -1,0 +1,60 @@
+MATLAB side of the study, checked 2026-11-27T16:28:46Z on the compute server
+MATLAB 25.2.0.3360999 (R2025b) Update 7
+  toolbox: EEGLAB Toolbox to process EEG data - see
+  toolbox: Image Processing Toolbox 25.2 (R2025b)
+  toolbox: MATLAB 25.2 (R2025b)
+  toolbox: MATLAB Compiler 25.2 (R2025b)
+  toolbox: Medical Imaging Toolbox 25.2 (R2025b)
+  toolbox: Optimization Toolbox 25.2 (R2025b)
+  toolbox: Parallel Computing Toolbox 25.2 (R2025b)
+  toolbox: Signal Processing Toolbox 25.2 (R2025b)
+  toolbox: Statistics and Machine Learning Toolbox 25.2 (R2025b)
+threads: 4, graphics cards visible: 0 (checked by study_setup)
+
+EEGLAB version string: dev
+  plugin clean_rawdata: 2.11
+  plugin firfilt: firfilt2.8
+  plugin ICLabel: ICLabel1.7
+  plugin GEDAI: GEDAI v1.8
+  plugin EEG-BIDS: 10.5
+  GEDAI.m header: % [Generalized Eigenvalue De-Artifacting Instrument (GEDAI) v 1.8]
+  Picard: __version__ = '0.8.2'
+
+functions of the pipeline and where they come from:
+  eeglab               /mnt/v1/arno/project_gedai/software/eeglab/eeglab.m
+  pop_loadset          /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_loadset.m
+  pop_resample         /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_resample.m
+  pop_select           /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_select.m
+  pop_rmbase           /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_rmbase.m
+  pop_reref            /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_reref.m
+  pop_interp           /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_interp.m
+  pop_eegfiltnew       /mnt/v1/arno/project_gedai/software/eeglab/plugins/firfilt/pop_eegfiltnew.m
+  firfilt              /mnt/v1/arno/project_gedai/software/eeglab/plugins/firfilt/firfilt.m
+  pop_clean_rawdata    /mnt/v1/arno/project_gedai/software/eeglab/plugins/clean_rawdata/pop_clean_rawdata.m
+  clean_artifacts      /mnt/v1/arno/project_gedai/software/eeglab/plugins/clean_rawdata/clean_artifacts.m
+  pop_runica           /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_runica.m
+  picard               /mnt/v1/arno/project_gedai/software/picard/matlab_octave/picard.m
+  pop_iclabel          /mnt/v1/arno/project_gedai/software/eeglab/plugins/ICLabel/pop_iclabel.m
+  iclabel              /mnt/v1/arno/project_gedai/software/eeglab/plugins/ICLabel/iclabel.m
+  pop_subcomp          /mnt/v1/arno/project_gedai/software/eeglab/functions/popfunc/pop_subcomp.m
+  GEDAI                /mnt/v1/arno/project_gedai/software/GEDAI-master/GEDAI.m
+  SENSAI               /mnt/v1/arno/project_gedai/software/GEDAI-master/auxiliaries/SENSAI.m
+
+EEGLAB options: option_single = 1, option_computeica = 1, option_scaleicarms = 1, option_savetwofiles = 1
+user option file /home/arno/eeg_options.m exists: 0
+
+yulewalk (ASR, Signal Processing Toolbox): /mnt/v1/matlab/toolbox/signal/signal/yulewalk.m
+resample (Signal Processing Toolbox): /mnt/v1/matlab/toolbox/signal/signal/resample.m
+modwt (Wavelet Toolbox, not installed if empty): 
+GEDAI own wavelet code: /mnt/v1/arno/project_gedai/software/GEDAI-master/auxiliaries/modwt_custom.m
+ICLabel compiled network code /mnt/v1/arno/project_gedai/software/eeglab/plugins/ICLabel/matconvnet/matlab/mex/vl_nnconv.mexa64 exists: 1 (ICLabel adds it to the path when it runs)
+ICLabel network file: /mnt/v1/arno/project_gedai/software/eeglab/plugins/ICLabel/netICL.mat
+GEDAI leadfield file: /mnt/v1/arno/project_gedai/software/GEDAI-master/auxiliaries/fsavLEADFIELD_4_GEDAI.mat
+
+header of /mnt/v1/arno/project_gedai/data/nm000132/sub-001/eeg/sub-001_task-P3_eeg.set:
+  nbchan 33 (uint8), srate 1024 (uint16), pnts 478208 (int32), xmin 0 (uint8), xmax 466.999 (double), 402 events
+  event type class uint8, latency classes: int32 uint16
+  channels: FP1 F3 F7 FC3 C3 C5 P3 P7 P9 PO7 PO3 O1 Oz Pz CPz FP2 Fz F4 F8 FC4 FCz Cz C4 C6 P4 P8 P10 PO8 PO4 O2 HEOG_left HEOG_right VEOG_lower
+  channels with coordinates in the file: 0 of 33
+  pop_loadset reads the file as it is: NO, "Integers can only be combined with integers of the same class, or scalar doubles." (eeg_checkset line 849)
+CHECK_SETUP_DONE

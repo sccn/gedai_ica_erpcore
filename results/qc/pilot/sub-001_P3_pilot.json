@@ -1,0 +1,117 @@
+{
+ "subject": "sub-001",
+ "experiment": "P3",
+ "task": "P3",
+ "n_samples": {
+  "common": 80628,
+  "ica": 80628,
+  "gedai": 80628,
+  "eog": 80628
+ },
+ "n_channels": {
+  "common": 30,
+  "ica": 30,
+  "gedai": 30,
+  "eog": 2
+ },
+ "sfreq": 256.0,
+ "n_kept_segments": 58,
+ "data_sd_as_read_by_mne": 7.008318879597011e-06,
+ "mne_event_numbers": {
+  "deviants": 1,
+  "standards": 2
+ },
+ "events_in_cleaned_data": {
+  "deviants": 30,
+  "standards": 120
+ },
+ "class_of_label": {
+  "1": "standards",
+  "0": "deviants"
+ },
+ "epochs_kept": {
+  "standards": 103,
+  "deviants": 25
+ },
+ "epoch_samples": 308,
+ "epoch_times": [
+  -0.3984375,
+  0.80078125
+ ],
+ "erp": {
+  "common": {
+   "deviants": 3.3595351710032912,
+   "standards": 2.3093530514812226,
+   "difference": 1.0501821195220684
+  },
+  "ica": {
+   "deviants": 3.3595351710032912,
+   "standards": 2.3093530514812226,
+   "difference": 1.0501821195220684
+  },
+  "gedai": {
+   "deviants": 3.1477790232306218,
+   "standards": 2.1637782268478993,
+   "difference": 0.9840007963827225
+  }
+ },
+ "decoding": {
+  "enough_trials": true,
+  "common": {
+   "eegnet_balanced_accuracy": 0.5183333333333333,
+   "eegnet_folds": [
+    0.680952380952381,
+    0.5809523809523809,
+    0.40476190476190477,
+    0.475,
+    0.45
+   ],
+   "eegnet_seconds": 81.43480014801025,
+   "sliding_mean_after_baseline": 0.5314290967931744,
+   "sliding_max": 0.7237878787878789,
+   "sliding_seconds": 3.238070011138916
+  },
+  "ica": {
+   "eegnet_balanced_accuracy": 0.5183333333333333,
+   "eegnet_folds": [
+    0.680952380952381,
+    0.5809523809523809,
+    0.40476190476190477,
+    0.475,
+    0.45
+   ],
+   "eegnet_seconds": 81.00990462303162,
+   "sliding_mean_after_baseline": 0.5314290967931744,
+   "sliding_max": 0.7237878787878789,
+   "sliding_seconds": 3.2741456031799316
+  },
+  "gedai": {
+   "eegnet_balanced_accuracy": 0.5330952380952382,
+   "eegnet_folds": [
+    0.7047619047619047,
+    0.5571428571428572,
+    0.42857142857142855,
+    0.525,
+    0.45
+   ],
+   "eegnet_seconds": 81.0584466457367,
+   "sliding_mean_after_baseline": 0.546383495145631,
+   "sliding_max": 0.6771212121212121,
+   "sliding_seconds": 3.3272979259490967
+  },
+  "eog": {
+   "eegnet_balanced_accuracy": 0.5273809523809524,
+   "eegnet_folds": [
+    0.38095238095238093,
+    0.5,
+    0.5809523809523809,
+    0.575,
+    0.6
+   ],
+   "eegnet_seconds": 14.841395854949951,
+   "sliding_mean_after_baseline": 0.4898153868784937,
+   "sliding_max": 0.655909090909091,
+   "sliding_seconds": 2.5285866260528564
+  }
+ }
+}

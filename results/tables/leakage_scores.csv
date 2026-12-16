@@ -1,0 +1,161 @@
+subject,arm,condition,decoded,reason,n_trials,balanced_accuracy,fold_1,fold_2,fold_3,fold_4,fold_5,smallest_test_class
+sub-001,gedai,leaky,True,,99,0.697834,0.568182,0.775,0.770833,0.557692,0.81746,7
+sub-001,gedai,sealed,True,,99,0.726369,0.613636,0.775,0.770833,0.599359,0.873016,7
+sub-001,ica,leaky,True,,99,0.677856,0.473485,0.775,0.826389,0.679487,0.634921,7
+sub-001,ica,sealed,True,,99,0.637472,0.473485,0.775,0.826389,0.477564,0.634921,7
+sub-002,gedai,leaky,True,,150,0.578587,0.480769,0.702381,0.689542,0.520243,0.5,10
+sub-002,gedai,sealed,True,,150,0.56346,0.442308,0.666667,0.661765,0.546559,0.5,10
+sub-002,ica,leaky,True,,150,0.575809,0.480769,0.660714,0.71732,0.520243,0.5,10
+sub-002,ica,sealed,True,,150,0.585809,0.530769,0.660714,0.71732,0.520243,0.5,10
+sub-003,gedai,leaky,True,,152,0.704627,0.732143,0.722222,0.633333,0.673529,0.761905,10
+sub-003,gedai,sealed,True,,152,0.686542,0.665179,0.722222,0.666667,0.694118,0.684524,10
+sub-003,ica,leaky,True,,152,0.665054,0.616071,0.722222,0.666667,0.594118,0.72619,10
+sub-003,ica,sealed,True,,152,0.689577,0.723214,0.722222,0.67619,0.594118,0.732143,10
+sub-004,gedai,leaky,False,fewer than 10 trials in a class,2,,,,,,,
+sub-004,gedai,sealed,False,fewer than 10 trials in a class,2,,,,,,,
+sub-004,ica,leaky,False,fewer than 10 trials in a class,2,,,,,,,
+sub-004,ica,sealed,False,fewer than 10 trials in a class,2,,,,,,,
+sub-005,gedai,leaky,True,,150,0.614425,0.645933,0.60625,0.60119,0.7,0.51875,10
+sub-005,gedai,sealed,True,,150,0.634237,0.574163,0.6125,0.60119,0.8,0.583333,10
+sub-005,ica,leaky,True,,150,0.703667,0.72488,0.75625,0.672619,0.75,0.614583,10
+sub-005,ica,sealed,True,,150,0.724083,0.72488,0.79375,0.672619,0.75,0.679167,10
+sub-006,gedai,leaky,False,fewer than 10 trials in a class,23,,,,,,,
+sub-006,gedai,sealed,False,fewer than 10 trials in a class,23,,,,,,,
+sub-006,ica,leaky,False,fewer than 10 trials in a class,23,,,,,,,
+sub-006,ica,sealed,False,fewer than 10 trials in a class,23,,,,,,,
+sub-007,gedai,leaky,False,fewer than 10 trials in a class,28,,,,,,,
+sub-007,gedai,sealed,False,fewer than 10 trials in a class,28,,,,,,,
+sub-007,ica,leaky,False,fewer than 10 trials in a class,28,,,,,,,
+sub-007,ica,sealed,False,fewer than 10 trials in a class,28,,,,,,,
+sub-008,gedai,leaky,False,a fold without trials of both classes in its training or its test part,27,,,,,,,
+sub-008,gedai,sealed,False,a fold without trials of both classes in its training or its test part,27,,,,,,,
+sub-008,ica,leaky,False,a fold without trials of both classes in its training or its test part,27,,,,,,,
+sub-008,ica,sealed,False,a fold without trials of both classes in its training or its test part,27,,,,,,,
+sub-009,gedai,leaky,True,,106,0.737335,0.585714,0.763393,0.679487,0.85,0.808081,7
+sub-009,gedai,sealed,True,,106,0.747156,0.585714,0.875,0.679487,0.7875,0.808081,7
+sub-009,ica,leaky,True,,106,0.643663,0.464286,0.875,0.641026,0.6875,0.550505,7
+sub-009,ica,sealed,True,,106,0.649913,0.464286,0.90625,0.641026,0.6875,0.550505,7
+sub-010,gedai,leaky,False,a fold without trials of both classes in its training or its test part,22,,,,,,,
+sub-010,gedai,sealed,False,a fold without trials of both classes in its training or its test part,22,,,,,,,
+sub-010,ica,leaky,False,a fold without trials of both classes in its training or its test part,22,,,,,,,
+sub-010,ica,sealed,False,a fold without trials of both classes in its training or its test part,22,,,,,,,
+sub-011,gedai,leaky,True,,132,0.804415,0.830065,0.897368,0.8125,0.77381,0.708333,7
+sub-011,gedai,sealed,True,,132,0.781825,0.859477,0.897368,0.739583,0.746032,0.666667,7
+sub-011,ica,leaky,True,,132,0.813333,0.77451,0.844737,0.854167,0.801587,0.791667,7
+sub-011,ica,sealed,True,,132,0.810556,0.830065,0.844737,0.854167,0.77381,0.75,7
+sub-012,gedai,leaky,True,,145,0.721981,0.706767,0.753968,0.785714,0.680451,0.683007,7
+sub-012,gedai,sealed,True,,145,0.706693,0.680451,0.765873,0.75,0.654135,0.683007,7
+sub-012,ica,leaky,True,,145,0.694906,0.556391,0.746032,0.714286,0.68985,0.767974,7
+sub-012,ica,sealed,True,,145,0.689643,0.556391,0.746032,0.714286,0.663534,0.767974,7
+sub-013,gedai,leaky,True,,153,0.692035,0.666667,0.71875,0.681287,0.712551,0.680921,9
+sub-013,gedai,sealed,True,,153,0.677227,0.7,0.572917,0.707602,0.751012,0.654605,9
+sub-013,ica,leaky,True,,153,0.731311,0.8,0.697917,0.760234,0.738866,0.659539,9
+sub-013,ica,sealed,True,,153,0.719381,0.766667,0.697917,0.760234,0.712551,0.659539,9
+sub-014,gedai,leaky,True,,69,0.676905,0.75,0.791667,0.857143,0.552381,0.433333,2
+sub-014,gedai,sealed,True,,69,0.676905,0.75,0.791667,0.857143,0.552381,0.433333,2
+sub-014,ica,leaky,True,,69,0.712857,0.833333,0.791667,0.714286,0.666667,0.558333,2
+sub-014,ica,sealed,True,,69,0.662619,0.666667,0.791667,0.714286,0.62381,0.516667,2
+sub-015,gedai,leaky,True,,153,0.855736,0.90625,0.826797,0.767857,0.875,0.902778,11
+sub-015,gedai,sealed,True,,153,0.841748,0.84375,0.826797,0.791667,0.84375,0.902778,11
+sub-015,ica,leaky,True,,153,0.864268,0.84375,0.826797,0.886905,0.875,0.888889,11
+sub-015,ica,sealed,True,,153,0.858713,0.875,0.826797,0.886905,0.84375,0.861111,11
+sub-016,gedai,leaky,True,,155,0.912469,0.875,0.812865,0.902256,0.972222,1,9
+sub-016,gedai,sealed,True,,155,0.906621,0.875,0.75731,0.928571,0.972222,1,9
+sub-016,ica,leaky,True,,155,0.917113,0.845588,0.839181,0.928571,0.972222,1,9
+sub-016,ica,sealed,True,,155,0.917113,0.845588,0.839181,0.928571,0.972222,1,9
+sub-017,gedai,leaky,True,,96,0.528431,0.416667,0.496503,0.480769,0.578571,0.669643,5
+sub-017,gedai,sealed,True,,96,0.591912,0.604167,0.479021,0.456731,0.678571,0.741071,5
+sub-017,ica,leaky,True,,96,0.59094,0.597222,0.426573,0.682692,0.578571,0.669643,5
+sub-017,ica,sealed,True,,96,0.603456,0.541667,0.58042,0.682692,0.542857,0.669643,5
+sub-018,gedai,leaky,True,,149,0.729378,0.767857,0.791667,0.794444,0.638158,0.654762,8
+sub-018,gedai,sealed,True,,149,0.728265,0.861607,0.75,0.794444,0.532895,0.702381,8
+sub-018,ica,leaky,True,,149,0.759427,0.834821,0.729167,0.85,0.585526,0.797619,8
+sub-018,ica,sealed,True,,149,0.738687,0.799107,0.6875,0.85,0.559211,0.797619,8
+sub-019,gedai,leaky,True,,142,0.719897,0.78022,0.802941,0.708791,0.734615,0.572917,10
+sub-019,gedai,sealed,True,,142,0.711931,0.741758,0.773529,0.708791,0.773077,0.5625,10
+sub-019,ica,leaky,True,,142,0.728615,0.815934,0.802941,0.711538,0.698077,0.614583,10
+sub-019,ica,sealed,True,,142,0.70685,0.815934,0.694118,0.711538,0.698077,0.614583,10
+sub-020,gedai,leaky,True,,64,0.499762,0.585714,0.571429,0.416667,0.625,0.3,1
+sub-020,gedai,sealed,True,,64,0.505714,0.657143,0.571429,0.375,0.625,0.3,1
+sub-020,ica,leaky,True,,64,0.485714,0.628571,0.5,0.375,0.625,0.3,1
+sub-020,ica,sealed,True,,64,0.530714,0.728571,0.5,0.5,0.625,0.3,1
+sub-021,gedai,leaky,True,,45,0.606429,0.803571,0.3,0.5,0.761905,0.666667,1
+sub-021,gedai,sealed,True,,45,0.545119,0.464286,0.466667,0.4375,0.690476,0.666667,1
+sub-021,ica,leaky,True,,45,0.524048,0.464286,0.4,0.375,0.547619,0.833333,1
+sub-021,ica,sealed,True,,45,0.538333,0.464286,0.4,0.375,0.619048,0.833333,1
+sub-022,gedai,leaky,True,,158,0.815854,0.873077,0.748663,0.941176,0.839583,0.676768,9
+sub-022,gedai,sealed,True,,158,0.828201,0.873077,0.778075,0.941176,0.80625,0.742424,9
+sub-022,ica,leaky,True,,158,0.812089,0.848077,0.778075,0.885621,0.80625,0.742424,9
+sub-022,ica,sealed,True,,158,0.817972,0.848077,0.807487,0.885621,0.80625,0.742424,9
+sub-023,gedai,leaky,False,fewer than 10 trials in a class,18,,,,,,,
+sub-023,gedai,sealed,False,fewer than 10 trials in a class,18,,,,,,,
+sub-023,ica,leaky,False,fewer than 10 trials in a class,18,,,,,,,
+sub-023,ica,sealed,False,fewer than 10 trials in a class,18,,,,,,,
+sub-024,gedai,leaky,False,fewer than 10 trials in a class,21,,,,,,,
+sub-024,gedai,sealed,False,fewer than 10 trials in a class,21,,,,,,,
+sub-024,ica,leaky,False,fewer than 10 trials in a class,21,,,,,,,
+sub-024,ica,sealed,False,fewer than 10 trials in a class,21,,,,,,,
+sub-025,gedai,leaky,True,,153,0.687438,0.633333,0.711538,0.624183,0.762255,0.705882,10
+sub-025,gedai,sealed,True,,153,0.677981,0.683333,0.673077,0.565359,0.762255,0.705882,10
+sub-025,ica,leaky,True,,153,0.687438,0.633333,0.711538,0.624183,0.762255,0.705882,10
+sub-025,ica,sealed,True,,153,0.687438,0.633333,0.711538,0.624183,0.762255,0.705882,10
+sub-026,gedai,leaky,True,,119,0.73269,0.766968,0.634615,0.791667,0.644444,0.825758,5
+sub-026,gedai,sealed,True,,119,0.766024,0.766968,0.759615,0.805556,0.644444,0.853535,5
+sub-026,ica,leaky,True,,119,0.794598,0.79638,0.798077,0.680556,0.844444,0.853535,5
+sub-026,ica,sealed,True,,119,0.777932,0.79638,0.798077,0.680556,0.788889,0.825758,5
+sub-027,gedai,leaky,True,,99,0.676333,0.709091,0.716667,0.745192,0.735714,0.475,7
+sub-027,gedai,sealed,True,,99,0.681528,0.663636,0.716667,0.745192,0.807143,0.475,7
+sub-027,ica,leaky,True,,99,0.679861,0.713636,0.708333,0.745192,0.757143,0.475,7
+sub-027,ica,sealed,True,,99,0.672169,0.713636,0.708333,0.706731,0.757143,0.475,7
+sub-028,gedai,leaky,False,a fold without trials of both classes in its training or its test part,37,,,,,,,
+sub-028,gedai,sealed,False,a fold without trials of both classes in its training or its test part,37,,,,,,,
+sub-028,ica,leaky,False,a fold without trials of both classes in its training or its test part,37,,,,,,,
+sub-028,ica,sealed,False,a fold without trials of both classes in its training or its test part,37,,,,,,,
+sub-029,gedai,leaky,True,,118,0.628931,0.619048,0.509211,0.6,0.630682,0.785714,6
+sub-029,gedai,sealed,True,,118,0.629194,0.619048,0.510526,0.6,0.630682,0.785714,6
+sub-029,ica,leaky,True,,118,0.614645,0.619048,0.509211,0.6,0.630682,0.714286,6
+sub-029,ica,sealed,True,,118,0.614645,0.619048,0.509211,0.6,0.630682,0.714286,6
+sub-030,gedai,leaky,True,,150,0.633374,0.604779,0.597436,0.5,0.842105,0.622549,9
+sub-030,gedai,sealed,True,,150,0.607424,0.663603,0.492308,0.464286,0.789474,0.627451,9
+sub-030,ica,leaky,True,,150,0.610213,0.604779,0.535897,0.527778,0.789474,0.593137,9
+sub-030,ica,sealed,True,,150,0.620787,0.634191,0.535897,0.563492,0.789474,0.580882,9
+sub-031,gedai,leaky,False,a fold without trials of both classes in its training or its test part,57,,,,,,,
+sub-031,gedai,sealed,False,a fold without trials of both classes in its training or its test part,57,,,,,,,
+sub-031,ica,leaky,False,a fold without trials of both classes in its training or its test part,57,,,,,,,
+sub-031,ica,sealed,False,a fold without trials of both classes in its training or its test part,57,,,,,,,
+sub-032,gedai,leaky,True,,155,0.725171,0.618182,0.739583,0.758333,0.752404,0.757353,10
+sub-032,gedai,sealed,True,,155,0.656772,0.518182,0.677083,0.683333,0.706731,0.698529,10
+sub-032,ica,leaky,True,,155,0.715031,0.668182,0.732143,0.7,0.783654,0.691176,10
+sub-032,ica,sealed,True,,155,0.705269,0.668182,0.739583,0.675,0.752404,0.691176,10
+sub-033,gedai,leaky,True,,68,0.624827,0.690476,0.458333,0.675325,0.55,0.75,2
+sub-033,gedai,sealed,True,,68,0.676645,0.77381,0.625,0.584416,0.65,0.75,2
+sub-033,ica,leaky,True,,68,0.578874,0.702381,0.416667,0.675325,0.6,0.5,2
+sub-033,ica,sealed,True,,68,0.553117,0.619048,0.416667,0.62987,0.6,0.5,2
+sub-034,gedai,leaky,True,,125,0.761575,0.765182,0.720238,0.746154,0.803571,0.772727,8
+sub-034,gedai,sealed,True,,125,0.794743,0.803644,0.761905,0.796154,0.839286,0.772727,8
+sub-034,ica,leaky,True,,125,0.762276,0.765182,0.761905,0.834615,0.767857,0.681818,8
+sub-034,ica,sealed,True,,125,0.774322,0.82996,0.761905,0.784615,0.767857,0.727273,8
+sub-035,gedai,leaky,True,,62,0.645992,0.928571,0.333333,0.611111,0.844444,0.5125,2
+sub-035,gedai,sealed,True,,62,0.727659,0.928571,0.416667,0.611111,0.844444,0.8375,2
+sub-035,ica,leaky,True,,62,0.69877,0.928571,0.416667,0.666667,0.644444,0.8375,2
+sub-035,ica,sealed,True,,62,0.69877,0.928571,0.416667,0.666667,0.644444,0.8375,2
+sub-036,gedai,leaky,True,,107,0.810584,0.819444,0.766667,0.704545,0.964286,0.79798,4
+sub-036,gedai,sealed,True,,107,0.845945,0.944444,0.816667,0.732323,0.892857,0.843434,4
+sub-036,ica,leaky,True,,107,0.824632,1,0.7,0.777778,0.892857,0.752525,4
+sub-036,ica,sealed,True,,107,0.823723,1,0.65,0.777778,0.892857,0.79798,4
+sub-037,gedai,leaky,True,,82,0.785808,0.65,0.681818,0.722222,1,0.875,5
+sub-037,gedai,sealed,True,,82,0.787756,0.65,0.727273,0.722222,1,0.839286,5
+sub-037,ica,leaky,True,,82,0.762197,0.65,0.681818,0.666667,0.9375,0.875,5
+sub-037,ica,sealed,True,,82,0.762197,0.65,0.681818,0.666667,0.9375,0.875,5
+sub-038,gedai,leaky,True,,151,0.87273,0.841667,0.798077,0.924603,0.858333,0.940972,8
+sub-038,gedai,sealed,True,,151,0.87273,0.841667,0.798077,0.924603,0.858333,0.940972,8
+sub-038,ica,leaky,True,,151,0.871937,0.841667,0.798077,0.97619,0.858333,0.885417,8
+sub-038,ica,sealed,True,,151,0.879629,0.841667,0.836538,0.97619,0.858333,0.885417,8
+sub-039,gedai,leaky,True,,158,0.772884,0.696581,0.805556,0.897321,0.666667,0.798295,9
+sub-039,gedai,sealed,True,,158,0.765586,0.773504,0.742063,0.830357,0.729167,0.752841,9
+sub-039,ica,leaky,True,,158,0.732235,0.717949,0.706349,0.732143,0.666667,0.838068,9
+sub-039,ica,sealed,True,,158,0.732235,0.717949,0.706349,0.732143,0.666667,0.838068,9
+sub-040,gedai,leaky,False,fewer than 10 trials in a class,14,,,,,,,
+sub-040,gedai,sealed,False,fewer than 10 trials in a class,14,,,,,,,
+sub-040,ica,leaky,False,fewer than 10 trials in a class,14,,,,,,,
+sub-040,ica,sealed,False,fewer than 10 trials in a class,14,,,,,,,

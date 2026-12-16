@@ -1,0 +1,98 @@
+outcome,group,n,p_wilcoxon,p_wilcoxon_holm
+EEGNet balanced accuracy,ERN,28,0.280403,1
+EEGNet balanced accuracy,LRP,37,0.0460164,0.230082
+EEGNet balanced accuracy,MMN,40,0.459534,1
+EEGNet balanced accuracy,N170,35,0.0254827,0.152896
+EEGNet balanced accuracy,N2pc,39,0.862263,1
+EEGNet balanced accuracy,N400,30,0.0172333,0.120633
+EEGNet balanced accuracy,P3,32,0.294436,1
+time-resolved accuracy after the baseline,ERN,28,0.507584,1
+time-resolved accuracy after the baseline,LRP,37,0.601519,1
+time-resolved accuracy after the baseline,MMN,40,0.162865,1
+time-resolved accuracy after the baseline,N170,35,0.376589,1
+time-resolved accuracy after the baseline,N2pc,39,0.700748,1
+time-resolved accuracy after the baseline,N400,30,0.183575,1
+time-resolved accuracy after the baseline,P3,32,0.680686,1
+ERP effect over its measurement error,ERN,28,0.0167277,0.100366
+ERP effect over its measurement error,LRP,37,0.294686,1
+ERP effect over its measurement error,MMN,40,0.231526,1
+ERP effect over its measurement error,N170,35,0.480881,1
+ERP effect over its measurement error,N2pc,39,0.616844,1
+ERP effect over its measurement error,N400,30,0.00474792,0.0332354
+ERP effect over its measurement error,P3,32,0.289958,1
+residual blink ratio,flankers,31,0.0166788,0.100073
+residual blink ratio,MMN,26,0.647568,1
+residual blink ratio,N170,30,0.935399,1
+residual blink ratio,N2pc,30,0.0220989,0.110495
+residual blink ratio,N400,30,0.265453,1
+residual blink ratio,P3,28,0.754794,1
+residual high-frequency power (dB),flankers,40,1.46088e-07,7.3044e-07
+residual high-frequency power (dB),MMN,40,4.29927e-07,8.59854e-07
+residual high-frequency power (dB),N170,40,2.9235e-06,2.9235e-06
+residual high-frequency power (dB),N2pc,40,1.82672e-07,7.30688e-07
+residual high-frequency power (dB),N400,40,1.82672e-07,7.30688e-07
+residual high-frequency power (dB),P3,40,3.76531e-10,2.25919e-09
+ERP effect (microvolts),ERN,28,0.000525579,0.00367905
+ERP effect (microvolts),LRP,37,0.428414,1
+ERP effect (microvolts),MMN,40,0.41257,1
+ERP effect (microvolts),N170,35,0.916287,1
+ERP effect (microvolts),N2pc,39,0.62709,1
+ERP effect (microvolts),N400,30,0.000885366,0.0053122
+ERP effect (microvolts),P3,32,0.0296139,0.148069
+ERP measurement error (microvolts),ERN,28,0.0217787,0.0839196
+ERP measurement error (microvolts),LRP,37,0.196924,0.196924
+ERP measurement error (microvolts),MMN,40,0.00160914,0.00965484
+ERP measurement error (microvolts),N170,35,0.0209799,0.0839196
+ERP measurement error (microvolts),N2pc,39,5.04816e-05,0.000353371
+ERP measurement error (microvolts),N400,30,0.0341969,0.0839196
+ERP measurement error (microvolts),P3,32,0.0060785,0.0303925
+residual horizontal eye movement ratio,flankers,40,0.282584,0.987024
+residual horizontal eye movement ratio,MMN,40,0.404348,0.987024
+residual horizontal eye movement ratio,N170,40,0.704688,0.987024
+residual horizontal eye movement ratio,N2pc,40,0.0199879,0.119927
+residual horizontal eye movement ratio,N400,40,0.0491078,0.245539
+residual horizontal eye movement ratio,P3,40,0.246756,0.987024
+signal removed,flankers,40,0.617865,1
+signal removed,MMN,40,0.211314,0.78742
+signal removed,N170,40,0.102891,0.617346
+signal removed,N2pc,40,0.962896,1
+signal removed,N400,40,0.196855,0.78742
+signal removed,P3,40,0.114966,0.617346
+"signal removed, median over channels",flankers,40,0.301062,0.301062
+"signal removed, median over channels",MMN,40,0.0215461,0.071324
+"signal removed, median over channels",N170,40,0.00123081,0.00738486
+"signal removed, median over channels",N2pc,40,0.149902,0.299804
+"signal removed, median over channels",N400,40,0.017831,0.071324
+"signal removed, median over channels",P3,40,0.00695519,0.0347759
+blink amplitude after cleaning (microvolts),flankers,31,0.0186929,0.112157
+blink amplitude after cleaning (microvolts),MMN,26,0.475051,1
+blink amplitude after cleaning (microvolts),N170,30,0.983834,1
+blink amplitude after cleaning (microvolts),N2pc,30,0.0247861,0.12393
+blink amplitude after cleaning (microvolts),N400,30,0.256284,1
+blink amplitude after cleaning (microvolts),P3,28,0.866446,1
+high-frequency power after cleaning (dB),flankers,40,1.46088e-07,7.96584e-07
+high-frequency power after cleaning (dB),MMN,40,6.70146e-06,7.69725e-06
+high-frequency power after cleaning (dB),N170,40,2.9235e-06,7.69725e-06
+high-frequency power after cleaning (dB),N2pc,40,1.82672e-07,7.96584e-07
+high-frequency power after cleaning (dB),N400,40,2.56575e-06,7.69725e-06
+high-frequency power after cleaning (dB),P3,40,1.32764e-07,7.96584e-07
+line noise at 60 Hz after cleaning (dB),flankers,40,0.000798407,0.00161548
+line noise at 60 Hz after cleaning (dB),MMN,40,0.000538494,0.00161548
+line noise at 60 Hz after cleaning (dB),N170,40,1.69435e-06,1.01661e-05
+line noise at 60 Hz after cleaning (dB),N2pc,40,0.000140394,0.000561576
+line noise at 60 Hz after cleaning (dB),N400,40,0.0327516,0.0327516
+line noise at 60 Hz after cleaning (dB),P3,40,5.50706e-05,0.000275353
+EEGNet accuracy from the removed signal,ERN,28,0.00425012,0.0297508
+EEGNet accuracy from the removed signal,LRP,37,0.02863,0.14315
+EEGNet accuracy from the removed signal,MMN,40,0.658258,1
+EEGNet accuracy from the removed signal,N170,35,0.214269,0.857076
+EEGNet accuracy from the removed signal,N2pc,39,0.734277,1
+EEGNet accuracy from the removed signal,N400,30,0.866446,1
+EEGNet accuracy from the removed signal,P3,32,0.00725891,0.0435535
+time-resolved accuracy from the removed signal,ERN,28,0.796562,1
+time-resolved accuracy from the removed signal,LRP,37,0.428414,1
+time-resolved accuracy from the removed signal,MMN,40,0.962896,1
+time-resolved accuracy from the removed signal,N170,35,0.342327,1
+time-resolved accuracy from the removed signal,N2pc,39,0.673729,1
+time-resolved accuracy from the removed signal,N400,30,0.151887,1
+time-resolved accuracy from the removed signal,P3,32,0.803368,1

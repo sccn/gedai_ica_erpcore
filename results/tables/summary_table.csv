@@ -1,0 +1,141 @@
+experiment,kind,measure,n,ica,gedai,difference,ci_low,ci_high,cohen_dz,p,p_holm,note
+ERN,decoding,EEGNet balanced accuracy,28,0.86982,0.86025,-0.0095784,-0.023283,0.0032189,-0.26205,0.17689,0.70757,
+ERN,decoding,"Time-resolved accuracy, mean after the baseline",28,0.62343,0.62497,0.0015418,-0.0047438,0.0076641,0.090271,0.63673,1,
+ERN,signal detection,ERP effect divided by its measurement error,28,5.1397,4.9462,-0.19345,-0.32635,-0.079868,-0.57252,0.0053446,0.037412,
+ERN,signal detection,ERP effect (microvolts),28,5.9492,5.576,-0.37324,-0.62744,-0.15147,-0.56955,0.005555,0.038885,
+ERN,signal detection,ERP measurement error (microvolts),28,1.2709,1.2403,-0.030649,-0.063773,-0.0022272,-0.36315,0.065266,0.17359,
+ERN,artifacts,Residual blink ratio,31,0.41748,0.73,0.31251,0.15752,0.46834,0.69669,0.00053192,0.0031915,"per recording, shared by ERN and LRP"
+ERN,artifacts,Residual horizontal eye movement ratio,40,0.8361,0.98178,0.14568,-0.05938,0.37794,0.205,0.2024,0.60721,"per recording, shared by ERN and LRP"
+ERN,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.57204,-2.1505,-1.5784,-2.0568,-1.1088,-1.0242,1.1265e-07,5.6326e-07,"per recording, shared by ERN and LRP"
+ERN,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.1903,1.3083,0.11799,0.033339,0.20661,0.41781,0.011786,0.035359,"per recording, shared by ERN and LRP"
+ERN,signal loss,Share of the signal removed,40,0.25464,0.24418,-0.010457,-0.064818,0.040982,-0.060761,0.70285,1,"per recording, shared by ERN and LRP"
+ERN,signal loss,"Share of the signal removed, median over channels",40,0.1471,0.16323,0.016124,-0.022205,0.051648,0.13476,0.39926,0.39926,"per recording, shared by ERN and LRP"
+ERN,control,EEGNet accuracy from the removed signal,28,0.66922,0.59431,-0.074905,-0.12086,-0.028036,-0.58525,0.0045254,0.031678,
+ERN,decoding,"Time-resolved decoding, T-sum across participants",28,1670.3,1698.8,28.448,-144.28,117.5,,,,cluster test of the difference: smallest p = 0.995
+ERN,data loss,"Participants with at least 10 trials per class, of 40",40,28,28,,,,,,,same trials in both arms
+ERN,data loss,"Trials kept after clean_rawdata (%), median over participants",40,76.461,76.461,,,,,,,"range 1 to 99, same trials in both arms"
+ERN,data loss,"Channels removed and interpolated, of 30, median over recordings",40,6,6,,,,,,,"range 0 to 16, same channels in both arms"
+ERN,runtime,"Runtime of the cleaning step (s), median over recordings",40,19.746,2.9087,-16.91,,,,,,"ICA and ICLabel 11 to 29 s, GEDAI 1.0 to 5.4 s, no failure"
+ERN,runtime,Recordings in which the method removed nothing,40,8,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+ERN,control,EEGNet accuracy before cleaning (common stream),28,0.87556,0.87556,,,,,,,"one value, the same for both arms"
+ERN,control,EEGNet accuracy from the two EOG channels alone,28,0.67558,0.67558,,,,,,,"one value, the same for both arms"
+LRP,decoding,EEGNet balanced accuracy,37,0.79666,0.78594,-0.010714,-0.022573,6.5885e-06,-0.29939,0.076913,0.38456,
+LRP,decoding,"Time-resolved accuracy, mean after the baseline",37,0.55433,0.55465,0.00031827,-0.0019823,0.0026041,0.044427,0.78852,1,
+LRP,signal detection,ERP effect divided by its measurement error,37,6.116,6.174,0.058005,-0.13001,0.24024,0.099879,0.54731,1,
+LRP,signal detection,ERP effect (microvolts),37,2.0311,2.0335,0.0024094,-0.060108,0.060171,0.01281,0.93832,1,
+LRP,signal detection,ERP measurement error (microvolts),37,0.40225,0.38516,-0.017093,-0.035343,-0.0020047,-0.3221,0.057862,0.17359,
+LRP,artifacts,Residual blink ratio,31,0.41748,0.73,0.31251,0.15752,0.46834,0.69669,0.00053192,0.0031915,"per recording, shared by ERN and LRP"
+LRP,artifacts,Residual horizontal eye movement ratio,40,0.8361,0.98178,0.14568,-0.05938,0.37794,0.205,0.2024,0.60721,"per recording, shared by ERN and LRP"
+LRP,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.57204,-2.1505,-1.5784,-2.0568,-1.1088,-1.0242,1.1265e-07,5.6326e-07,"per recording, shared by ERN and LRP"
+LRP,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.1903,1.3083,0.11799,0.033339,0.20661,0.41781,0.011786,0.035359,"per recording, shared by ERN and LRP"
+LRP,signal loss,Share of the signal removed,40,0.25464,0.24418,-0.010457,-0.064818,0.040982,-0.060761,0.70285,1,"per recording, shared by ERN and LRP"
+LRP,signal loss,"Share of the signal removed, median over channels",40,0.1471,0.16323,0.016124,-0.022205,0.051648,0.13476,0.39926,0.39926,"per recording, shared by ERN and LRP"
+LRP,control,EEGNet accuracy from the removed signal,37,0.53422,0.50997,-0.024252,-0.046606,-0.0010637,-0.34068,0.045459,0.22729,
+LRP,decoding,"Time-resolved decoding, T-sum across participants",37,1045.2,1044.8,-0.45074,-62.372,97.582,,,,cluster test of the difference: smallest p = 0.079
+LRP,data loss,"Participants with at least 10 trials per class, of 40",40,37,37,,,,,,,same trials in both arms
+LRP,data loss,"Trials kept after clean_rawdata (%), median over participants",40,74.161,74.161,,,,,,,"range 0 to 99, same trials in both arms"
+LRP,data loss,"Channels removed and interpolated, of 30, median over recordings",40,6,6,,,,,,,"range 0 to 16, same channels in both arms"
+LRP,runtime,"Runtime of the cleaning step (s), median over recordings",40,19.746,2.9087,-16.91,,,,,,"ICA and ICLabel 11 to 29 s, GEDAI 1.0 to 5.4 s, no failure"
+LRP,runtime,Recordings in which the method removed nothing,40,8,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+LRP,control,EEGNet accuracy before cleaning (common stream),37,0.78873,0.78873,,,,,,,"one value, the same for both arms"
+LRP,control,EEGNet accuracy from the two EOG channels alone,37,0.54953,0.54953,,,,,,,"one value, the same for both arms"
+MMN,decoding,EEGNet balanced accuracy,40,0.56587,0.57042,0.0045534,-0.0033227,0.013147,0.17029,0.2881,0.70757,
+MMN,decoding,"Time-resolved accuracy, mean after the baseline",40,0.51438,0.51585,0.0014681,-0.00065484,0.0035989,0.21233,0.18706,1,
+MMN,signal detection,ERP effect divided by its measurement error,40,1.9626,2.0138,0.051139,-0.019148,0.13193,0.20644,0.19931,0.99658,
+MMN,signal detection,ERP effect (microvolts),40,0.97695,0.96993,-0.0070199,-0.048846,0.029309,-0.055011,0.72977,1,
+MMN,signal detection,ERP measurement error (microvolts),40,0.5342,0.50684,-0.027366,-0.043265,-0.013437,-0.55738,0.0010989,0.0076921,
+MMN,artifacts,Residual blink ratio,26,0.64268,0.81959,0.17691,0.041194,0.32437,0.47122,0.024019,0.072056,
+MMN,artifacts,Residual horizontal eye movement ratio,40,1.1704,1.0008,-0.16968,-0.62374,0.088914,-0.12963,0.41728,0.60721,
+MMN,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.55496,-1.9892,-1.4342,-1.9568,-0.89822,-0.84187,4.4785e-06,5.0572e-06,
+MMN,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.3433,1.4287,0.085393,0.017714,0.16941,0.34932,0.033095,0.06619,
+MMN,signal loss,Share of the signal removed,40,0.14072,0.16623,0.025502,-0.020678,0.074302,0.16435,0.30501,1,
+MMN,signal loss,"Share of the signal removed, median over channels",40,0.065001,0.10212,0.037118,0.0069181,0.070114,0.36071,0.028069,0.12917,
+MMN,control,EEGNet accuracy from the removed signal,40,0.50506,0.5017,-0.0033601,-0.015065,0.0080176,-0.089861,0.57307,1,
+MMN,decoding,"Time-resolved decoding, T-sum across participants",40,432.96,535.03,102.07,-46.965,202.5,,,,cluster test of the difference: smallest p = 0.351
+MMN,data loss,"Participants with at least 10 trials per class, of 40",40,40,40,,,,,,,same trials in both arms
+MMN,data loss,"Trials kept after clean_rawdata (%), median over participants",40,67.462,67.462,,,,,,,"range 22 to 99, same trials in both arms"
+MMN,data loss,"Channels removed and interpolated, of 30, median over recordings",40,7.5,7.5,,,,,,,"range 0 to 19, same channels in both arms"
+MMN,runtime,"Runtime of the cleaning step (s), median over recordings",40,16.916,2.0066,-14.991,,,,,,"ICA and ICLabel 8 to 26 s, GEDAI 1.1 to 3.4 s, no failure"
+MMN,runtime,Recordings in which the method removed nothing,40,18,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+MMN,control,EEGNet accuracy before cleaning (common stream),40,0.56622,0.56622,,,,,,,"one value, the same for both arms"
+MMN,control,EEGNet accuracy from the two EOG channels alone,40,0.52193,0.52193,,,,,,,"one value, the same for both arms"
+N170,decoding,EEGNet balanced accuracy,35,0.69117,0.67507,-0.016106,-0.028474,-0.004466,-0.43966,0.013661,0.095629,
+N170,decoding,"Time-resolved accuracy, mean after the baseline",35,0.56012,0.55996,-0.000163,-0.0036065,0.0037506,-0.014493,0.93217,1,
+N170,signal detection,ERP effect divided by its measurement error,35,2.9121,2.9594,0.047364,-0.03344,0.13036,0.19008,0.26868,0.99658,
+N170,signal detection,ERP effect (microvolts),35,3.7629,3.6816,-0.081287,-0.2654,0.080724,-0.15354,0.3701,1,
+N170,signal detection,ERP measurement error (microvolts),35,1.3781,1.3304,-0.047607,-0.09186,-0.011212,-0.37832,0.031868,0.15695,
+N170,artifacts,Residual blink ratio,30,0.43385,0.58463,0.15078,-0.0032669,0.3111,0.33403,0.077618,0.077618,
+N170,artifacts,Residual horizontal eye movement ratio,40,1.8983,1.3238,-0.57456,-1.5818,0.15171,-0.19775,0.21851,0.60721,
+N170,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.51678,-2.1133,-1.5965,-2.1375,-1.0449,-0.89713,1.4693e-06,4.4079e-06,
+N170,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.2005,1.3655,0.16497,0.10363,0.22963,0.79131,1.2339e-05,7.4037e-05,
+N170,signal loss,Share of the signal removed,40,0.30053,0.33856,0.038026,-0.016252,0.094835,0.2113,0.18917,0.94583,
+N170,signal loss,"Share of the signal removed, median over channels",40,0.17996,0.23469,0.054733,0.01997,0.090073,0.47587,0.0045675,0.027405,
+N170,control,EEGNet accuracy from the removed signal,35,0.54331,0.53083,-0.012475,-0.035135,0.0098732,-0.18149,0.29053,1,
+N170,decoding,"Time-resolved decoding, T-sum across participants",35,798.54,780.84,-17.698,-108.08,119.2,,,,cluster test of the difference: smallest p = 0.730
+N170,data loss,"Participants with at least 10 trials per class, of 40",40,35,35,,,,,,,same trials in both arms
+N170,data loss,"Trials kept after clean_rawdata (%), median over participants",40,67.5,67.5,,,,,,,"range 1 to 100, same trials in both arms"
+N170,data loss,"Channels removed and interpolated, of 30, median over recordings",40,6,6,,,,,,,"range 0 to 14, same channels in both arms"
+N170,runtime,"Runtime of the cleaning step (s), median over recordings",40,19.93,2.4404,-17.721,,,,,,"ICA and ICLabel 12 to 30 s, GEDAI 1.2 to 4.0 s, no failure"
+N170,runtime,Recordings in which the method removed nothing,40,9,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+N170,control,EEGNet accuracy before cleaning (common stream),35,0.69328,0.69328,,,,,,,"one value, the same for both arms"
+N170,control,EEGNet accuracy from the two EOG channels alone,35,0.54988,0.54988,,,,,,,"one value, the same for both arms"
+N2pc,decoding,EEGNet balanced accuracy,39,0.64774,0.64984,0.0020983,-0.011367,0.016404,0.046274,0.77416,0.77416,
+N2pc,decoding,"Time-resolved accuracy, mean after the baseline",39,0.52973,0.53317,0.0034423,-0.00098277,0.010593,0.17175,0.29022,1,
+N2pc,signal detection,ERP effect divided by its measurement error,39,2.4092,2.438,0.028762,-0.074955,0.12668,0.089282,0.58041,1,
+N2pc,signal detection,ERP effect (microvolts),39,1.2179,1.1947,-0.023235,-0.081614,0.029439,-0.12952,0.42362,1,
+N2pc,signal detection,ERP measurement error (microvolts),39,0.56494,0.54647,-0.018466,-0.030306,-0.0086313,-0.52821,0.002116,0.012696,
+N2pc,artifacts,Residual blink ratio,30,0.40847,0.71366,0.30519,0.15233,0.46746,0.68129,0.00082487,0.0041243,
+N2pc,artifacts,Residual horizontal eye movement ratio,40,0.89545,0.98406,0.08861,-0.0084475,0.1887,0.27599,0.088772,0.50358,
+N2pc,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.41769,-1.8995,-1.4818,-1.9411,-1.043,-1.0105,1.4843e-07,5.9371e-07,
+N2pc,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.2219,1.3582,0.13633,0.057923,0.22254,0.51251,0.0024374,0.0097494,
+N2pc,signal loss,Share of the signal removed,40,0.18371,0.19892,0.015212,-0.029039,0.062077,0.10181,0.52342,1,
+N2pc,signal loss,"Share of the signal removed, median over channels",40,0.099517,0.12734,0.027823,0.00091573,0.056526,0.30612,0.060129,0.18039,
+N2pc,control,EEGNet accuracy from the removed signal,39,0.52261,0.52708,0.0044664,-0.016624,0.026041,0.065176,0.68627,1,
+N2pc,decoding,"Time-resolved decoding, T-sum across participants",39,501.29,523.7,22.401,-26.366,121.56,,,,cluster test of the difference: smallest p = 0.502
+N2pc,data loss,"Participants with at least 10 trials per class, of 40",40,39,39,,,,,,,same trials in both arms
+N2pc,data loss,"Trials kept after clean_rawdata (%), median over participants",40,64.062,64.062,,,,,,,"range 5 to 100, same trials in both arms"
+N2pc,data loss,"Channels removed and interpolated, of 30, median over recordings",40,5,5,,,,,,,"range 0 to 15, same channels in both arms"
+N2pc,runtime,"Runtime of the cleaning step (s), median over recordings",40,18.359,2.1369,-16.293,,,,,,"ICA and ICLabel 10 to 32 s, GEDAI 1.2 to 3.9 s, no failure"
+N2pc,runtime,Recordings in which the method removed nothing,40,14,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+N2pc,control,EEGNet accuracy before cleaning (common stream),39,0.64821,0.64821,,,,,,,"one value, the same for both arms"
+N2pc,control,EEGNet accuracy from the two EOG channels alone,39,0.61345,0.61345,,,,,,,"one value, the same for both arms"
+N400,decoding,EEGNet balanced accuracy,30,0.66372,0.64288,-0.020833,-0.038969,-0.0030074,-0.40785,0.033366,0.20019,
+N400,decoding,"Time-resolved accuracy, mean after the baseline",30,0.55561,0.55206,-0.003552,-0.0091031,0.0011686,-0.24065,0.19778,1,
+N400,signal detection,ERP effect divided by its measurement error,30,2.9441,2.6882,-0.25589,-0.43674,-0.10322,-0.53617,0.0064356,0.038613,
+N400,signal detection,ERP effect (microvolts),30,3.1344,2.7072,-0.42722,-0.79095,-0.15751,-0.45904,0.017729,0.10638,
+N400,signal detection,ERP measurement error (microvolts),30,1.1299,1.0455,-0.084359,-0.21075,-0.0071312,-0.26697,0.15442,0.17359,
+N400,artifacts,Residual blink ratio,30,0.47156,0.68754,0.21599,0.081491,0.36032,0.54107,0.0060218,0.024087,
+N400,artifacts,Residual horizontal eye movement ratio,40,0.83079,0.97201,0.14122,-0.0050787,0.30021,0.28044,0.08393,0.50358,
+N400,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.48115,-2.236,-1.7549,-2.4018,-1.1756,-0.87024,2.5286e-06,5.0572e-06,
+N400,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.3035,1.37,0.066522,0.0098451,0.12623,0.34785,0.033798,0.06619,
+N400,signal loss,Share of the signal removed,40,0.1953,0.25496,0.05966,0.0029095,0.12429,0.29641,0.068346,0.41008,
+N400,signal loss,"Share of the signal removed, median over channels",40,0.1111,0.17193,0.060832,0.017008,0.11599,0.36638,0.025834,0.12917,
+N400,control,EEGNet accuracy from the removed signal,30,0.53484,0.52597,-0.0088735,-0.038661,0.019737,-0.10666,0.56361,1,
+N400,decoding,"Time-resolved decoding, T-sum across participants",30,653.11,649.4,-3.7117,-117.25,98.12,,,,cluster test of the difference: smallest p = 0.075
+N400,data loss,"Participants with at least 10 trials per class, of 40",40,30,30,,,,,,,same trials in both arms
+N400,data loss,"Trials kept after clean_rawdata (%), median over participants",40,48.333,48.333,,,,,,,"range 0 to 99, same trials in both arms"
+N400,data loss,"Channels removed and interpolated, of 30, median over recordings",40,5,5,,,,,,,"range 0 to 16, same channels in both arms"
+N400,runtime,"Runtime of the cleaning step (s), median over recordings",40,17.036,1.4976,-15.532,,,,,,"ICA and ICLabel 10 to 23 s, GEDAI 0.4 to 2.5 s, no failure"
+N400,runtime,Recordings in which the method removed nothing,40,14,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+N400,control,EEGNet accuracy before cleaning (common stream),30,0.65582,0.65582,,,,,,,"one value, the same for both arms"
+N400,control,EEGNet accuracy from the two EOG channels alone,30,0.59658,0.59658,,,,,,,"one value, the same for both arms"
+P3,decoding,EEGNet balanced accuracy,32,0.66647,0.67876,0.01229,-0.0052149,0.031805,0.22595,0.21068,0.70757,
+P3,decoding,"Time-resolved accuracy, mean after the baseline",32,0.55463,0.55061,-0.0040192,-0.011399,0.0017158,-0.20642,0.25183,1,
+P3,signal detection,ERP effect divided by its measurement error,32,2.7728,2.6289,-0.14387,-0.3693,0.065115,-0.2262,0.21018,0.99658,
+P3,signal detection,ERP effect (microvolts),32,2.7294,2.3312,-0.39819,-0.76004,-0.091633,-0.40879,0.02756,0.1378,
+P3,signal detection,ERP measurement error (microvolts),32,1.065,0.88271,-0.18233,-0.35299,-0.044801,-0.3985,0.03139,0.15695,
+P3,artifacts,Residual blink ratio,28,0.47712,0.64338,0.16626,0.026299,0.31599,0.42013,0.034769,0.072056,
+P3,artifacts,Residual horizontal eye movement ratio,40,0.85044,0.96706,0.11663,-0.026414,0.26789,0.23994,0.13721,0.54883,
+P3,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.31545,-2.2465,-1.9311,-2.3943,-1.5006,-1.3254,2.9422e-10,1.7653e-09,
+P3,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.3319,1.5067,0.17475,0.10018,0.25657,0.67477,0.00012203,0.00061014,
+P3,signal loss,Share of the signal removed,40,0.26056,0.28564,0.025087,-0.041199,0.084837,0.12219,0.44431,1,
+P3,signal loss,"Share of the signal removed, median over channels",40,0.16068,0.19322,0.032541,-0.017689,0.076538,0.21255,0.18662,0.37324,
+P3,control,EEGNet accuracy from the removed signal,32,0.57595,0.53297,-0.042979,-0.070542,-0.015778,-0.53747,0.0047726,0.031678,
+P3,decoding,"Time-resolved decoding, T-sum across participants",32,772.03,727.17,-44.857,-169.09,67.196,,,,cluster test of the difference: smallest p = 0.687
+P3,data loss,"Participants with at least 10 trials per class, of 40",40,32,32,,,,,,,same trials in both arms
+P3,data loss,"Trials kept after clean_rawdata (%), median over participants",40,76,76,,,,,,,"range 0 to 100, same trials in both arms"
+P3,data loss,"Channels removed and interpolated, of 30, median over recordings",40,6,6,,,,,,,"range 0 to 17, same channels in both arms"
+P3,runtime,"Runtime of the cleaning step (s), median over recordings",40,13.872,1.1179,-13,,,,,,"ICA and ICLabel 9 to 24 s, GEDAI 0.4 to 2.6 s, no failure"
+P3,runtime,Recordings in which the method removed nothing,40,14,0,,,,,,,ICA: no component flagged. GEDAI: output equal to input
+P3,control,EEGNet accuracy before cleaning (common stream),32,0.67348,0.67348,,,,,,,"one value, the same for both arms"
+P3,control,EEGNet accuracy from the two EOG channels alone,32,0.57676,0.57676,,,,,,,"one value, the same for both arms"

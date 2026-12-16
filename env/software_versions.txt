@@ -1,0 +1,30 @@
+software of the study, checked 2026-11-27T16:27:04Z on the compute server
+system: Ubuntu 22.04.5 LTS, kernel 6.8.0-138-generic, 32 cores
+folder: /mnt/v1/arno/project_gedai/software
+
+eeglab: https://github.com/sccn/eeglab.git
+  commit 16cc13212f189403fea4f49f41635027a2327259 (2026-11-25), ok
+GEDAI-master: https://github.com/neurotuning/GEDAI-master.git
+  commit ebe71d67347b078004903a6ccee0b8df54bb2043 (2026-11-10), ok
+gedai-python: https://github.com/neurotuning/gedai.git
+  commit ab0e0727aa218064803ea26e0cb98b5243a6f519 (2026-11-22), ok
+m4d: https://github.com/kesslerr/m4d.git
+  commit c1afce437a912a8c4381da2b6e888be2c2407277 (2025-07-11), ok
+picard: https://github.com/pierreablin/picard.git
+  commit 24a9523d1935edbf65b265ee3e513b0481437e60 (2026-11-14), ok
+
+plugins of EEGLAB (submodules of /mnt/v1/arno/project_gedai/software/eeglab):
+  plugins/clean_rawdata: commit 85eab7d22f00f1ed36392c96eb0774752d62bd11, ok
+  plugins/firfilt: commit ff8227f85816364e5cd26d9d22665091be4ead17, ok
+  plugins/ICLabel: commit 644578bd34c77262ab5563ae4af5fb7269ccc81c, ok
+  plugins/EEG-BIDS: commit ea4df87b18634128ba6c315d9d54c85a3dac5dfb, ok
+all submodules, as git reports them:
+   ea4df87b18634128ba6c315d9d54c85a3dac5dfb plugins/EEG-BIDS (v5.1-493-gea4df87)
+   644578bd34c77262ab5563ae4af5fb7269ccc81c plugins/ICLabel (v1.2.3-43-g644578b)
+   092ecb8c04031ddcb1d9a7ba6ebe76a250c4672c plugins/ICLabel/matconvnet (v1.0-beta5-1393-g092ecb8)
+   efafbc14e73d196c6d765e6f9dbe76bf4a4f9ed6 plugins/ICLabel/viewprops (heads/master)
+   85eab7d22f00f1ed36392c96eb0774752d62bd11 plugins/clean_rawdata (v2-98-g85eab7d)
+   6c369671d8834aa28f7e222c7d89c5f216e6953d plugins/clean_rawdata/manopt (Release_8.0-33-g6c36967)
+   b0b660e7efca0a9b68a4afb4e1749042e327b90c plugins/dipfit (3.7-74-gb0b660e)
+   ff8227f85816364e5cd26d9d22665091be4ead17 plugins/firfilt (v1.6.1-67-gff8227f)
+   58bf12dd53e894dd3ee1285946563cd94999db16 tutorial_scripts (heads/master)

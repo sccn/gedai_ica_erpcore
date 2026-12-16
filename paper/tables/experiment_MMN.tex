@@ -1,0 +1,38 @@
+\begin{table}[p]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{\textbf{MMN: all measures for both methods, with the early average reference.} Values are means over participants (or over recordings for the artifact, signal loss and runtime rows). The difference is GEDAI minus ICA + ICLabel with its 95\% bootstrap interval. $d_z$ is Cohen's effect size for paired values. $p$ is from the paired $t$-test, with the Holm-corrected value in parentheses. The T-sum row is a group statistic, so it has no $d_z$. One value in the middle of the two method columns is the same for both methods.}
+\label{tab:MMN}
+\begin{tabular}{p{6.3cm}rrrlrl}
+\toprule
+Measure & $n$ & ICA & GEDAI & Difference [95\% CI] & $d_z$ & $p$ (Holm) \\
+\midrule
+\multicolumn{7}{l}{\textit{Decoding}} \\
+EEGNet balanced accuracy & 40 & 0.566 & 0.570 & +0.005 [$-$0.003, +0.013] & +0.17 & 0.288 (0.708) \\
+Time-resolved accuracy, mean after the baseline & 40 & 0.514 & 0.516 & +0.001 [$-$0.001, +0.004] & +0.21 & 0.187 (1.000) \\
+Time-resolved decoding, T-sum across participants & 40 & 433 & 535 & +102 [$-$47, +202] &  &  \\
+\multicolumn{7}{l}{\textit{Signal detection}} \\
+ERP effect divided by its measurement error & 40 & 1.96 & 2.01 & +0.05 [$-$0.02, +0.13] & +0.21 & 0.199 (0.997) \\
+ERP effect (microvolts) & 40 & 0.98 & 0.97 & $-$0.01 [$-$0.05, +0.03] & $-$0.06 & 0.730 (1.000) \\
+ERP measurement error (microvolts) & 40 & 0.53 & 0.51 & $-$0.03 [$-$0.04, $-$0.01] & $-$0.56 & 0.001 (0.008) \\
+\multicolumn{7}{l}{\textit{Artifacts}} \\
+Residual blink ratio & 26 & 0.64 & 0.82 & +0.18 [+0.04, +0.32] & +0.47 & 0.024 (0.072) \\
+Residual horizontal eye movement ratio & 40 & 1.17 & 1.00 & $-$0.17 [$-$0.62, +0.09] & $-$0.13 & 0.417 (0.607) \\
+Power at 70 to 110 Hz, dB relative to before cleaning & 40 & $-$0.55 & $-$1.99 & $-$1.43 [$-$1.96, $-$0.90] & $-$0.84 & < 0.001 (< 0.001) \\
+Line noise at 60 Hz after cleaning (dB) & 40 & 1.34 & 1.43 & +0.09 [+0.02, +0.17] & +0.35 & 0.033 (0.066) \\
+\multicolumn{7}{l}{\textit{Signal loss}} \\
+Share of the signal removed & 40 & 0.14 & 0.17 & +0.03 [$-$0.02, +0.07] & +0.16 & 0.305 (1.000) \\
+Share of the signal removed, median over channels & 40 & 0.07 & 0.10 & +0.04 [+0.01, +0.07] & +0.36 & 0.028 (0.129) \\
+\multicolumn{7}{l}{\textit{Data loss}} \\
+Participants with at least 10 trials per class, of 40 & 40 & \multicolumn{2}{c}{40} &  &  &  \\
+Trials kept after clean\_rawdata (\%), median over participants & 40 & \multicolumn{2}{c}{67} &  &  &  \\
+Channels removed and interpolated, of 30, median over recordings & 40 & \multicolumn{2}{c}{8} &  &  &  \\
+\multicolumn{7}{l}{\textit{Runtime}} \\
+Runtime of the cleaning step (s), median over recordings & 40 & 16.9 & 2.0 &  &  &  \\
+Recordings in which the method removed nothing & 40 & 18 & 0 &  &  &  \\
+\multicolumn{7}{l}{\textit{Control}} \\
+EEGNet accuracy from the removed signal & 40 & 0.505 & 0.502 & $-$0.003 [$-$0.015, +0.008] & $-$0.09 & 0.573 (1.000) \\
+EEGNet accuracy before cleaning (common stream) & 40 & \multicolumn{2}{c}{0.566} &  &  &  \\
+EEGNet accuracy from the two EOG channels alone & 40 & \multicolumn{2}{c}{0.522} &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

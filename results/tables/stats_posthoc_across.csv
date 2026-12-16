@@ -1,0 +1,9 @@
+contrast,score,n_groups_b_higher,n_groups,n_participants,n_values,mean_difference,ci_low,ci_high,p_mean_difference,p_experiment,converged
+icacommon,eegnet,2,7,40,241,1.84381e-05,-0.00388507,0.00392195,0.992613,0.267502,True
+icacommon,sliding,0,7,40,241,-0.00336837,-0.00505953,-0.00167722,9.47002e-05,0.000487488,True
+gedaicommon,eegnet,3,7,40,241,-0.00530937,-0.0107698,0.000151022,0.0566819,0.0445623,True
+gedaicommon,sliding,1,7,40,241,-0.00345699,-0.0052145,-0.00169948,0.00011563,0.00129864,True
+icanative,eegnet,0,7,40,237,-0.0370483,-0.0499076,-0.024189,1.63513e-08,0.0142517,True
+icanative,sliding,0,7,40,237,-0.0101302,-0.0146338,-0.00562651,1.04048e-05,0.0152047,True
+gedainative,eegnet,0,7,40,278,-0.0175452,-0.0236415,-0.0114489,1.6929e-08,0.00372041,True
+gedainative,sliding,1,7,40,278,-0.0100526,-0.0124347,-0.00767046,1.32791e-16,3.13514e-18,True

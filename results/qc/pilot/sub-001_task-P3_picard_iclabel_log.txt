@@ -1,0 +1,72 @@
+
+Warning: you have used PCA to reduce dimensionality so ICA
+         is not modeling the entire data, only the PCA-reduced data.
+Warning: fixing rank computation inconsistency (15 vs 14) most likely because running under Linux 64-bit Matlab, taking the minimum
+Attempting to convert data matrix to double precision for more accurate ICA results.
+Decreasing data dimension from 15 to 14 using PCA...
+iteration 1, gradient norm = 0.607675 loss = 20.3534
+iteration 2, gradient norm = 0.368347 loss = 20.3165
+iteration 3, gradient norm = 0.53297 loss = 20.2401
+iteration 4, gradient norm = 0.507518 loss = 20.1969
+iteration 5, gradient norm = 0.488813 loss = 20.1737
+iteration 6, gradient norm = 0.413014 loss = 20.1615
+iteration 7, gradient norm = 0.469601 loss = 20.0828
+iteration 8, gradient norm = 0.436708 loss = 19.9978
+iteration 9, gradient norm = 0.382865 loss = 19.8851
+iteration 10, gradient norm = 0.330862 loss = 19.685
+iteration 11, gradient norm = 0.180253 loss = 19.6402
+iteration 12, gradient norm = 0.233247 loss = 19.6385
+iteration 13, gradient norm = 0.160514 loss = 19.5981
+iteration 14, gradient norm = 0.128241 loss = 19.557
+iteration 15, gradient norm = 0.085987 loss = 19.5366
+iteration 16, gradient norm = 0.0705451 loss = 19.5241
+iteration 17, gradient norm = 0.0564364 loss = 19.5159
+iteration 18, gradient norm = 0.0356265 loss = 19.5119
+iteration 19, gradient norm = 0.0457266 loss = 19.5092
+iteration 20, gradient norm = 0.0211061 loss = 19.5084
+iteration 21, gradient norm = 0.00491108 loss = 19.5082
+iteration 22, gradient norm = 0.00275709 loss = 19.5081
+iteration 23, gradient norm = 0.0016549 loss = 19.508
+iteration 24, gradient norm = 0.00185693 loss = 19.5079
+iteration 25, gradient norm = 0.00716741 loss = 19.5079
+iteration 26, gradient norm = 0.0048036 loss = 19.5079
+iteration 27, gradient norm = 0.00253841 loss = 19.5078
+iteration 28, gradient norm = 0.00143192 loss = 19.5078
+iteration 29, gradient norm = 0.000804555 loss = 19.5078
+iteration 30, gradient norm = 0.000316835 loss = 19.5078
+iteration 31, gradient norm = 0.000177167 loss = 19.5078
+iteration 32, gradient norm = 2.52059e-05 loss = 19.5078
+iteration 33, gradient norm = 1.68155e-05 loss = 19.5078
+iteration 34, gradient norm = 3.54459e-06 loss = 19.5078
+iteration 35, gradient norm = 2.03318e-06 loss = 19.5078
+iteration 36, gradient norm = 6.20558e-07 loss = 19.5078
+iteration 37, gradient norm = 2.32211e-07 loss = 19.5078
+iteration 38, gradient norm = 1.0624e-07 loss = 19.5078
+iteration 39, gradient norm = 2.01035e-08 loss = 19.5078
+iteration 40, gradient norm = 1.08935e-08 loss = 19.5078
+line search failed, falling back to gradient.
+iteration 41, gradient norm = 1.0571e-08 loss = 19.5078
+iteration 42, gradient norm = 1.0541e-08 loss = 19.5078
+Scaling components to RMS microvolt
+eeg_checkset: recomputing the ICA activation matrix ...
+
+=== ICLabel
+ICLabel: extracting features...
+ICLabel: calculating labels...
+Failed to run ICLabel. Trying to compile MEX-files.
+[Warning: Support for toolboxdir('distcomp') will be removed in a future
+release.  Use toolboxdir('parallel') instead.] 
+Building with 'g++'.
+MEX completed successfully.
+Building with 'g++'.
+MEX completed successfully.
+Building with 'g++'.
+MEX completed successfully.
+Building with 'g++'.
+MEX completed successfully.
+Building with 'g++'.
+MEX completed successfully.
+Building with 'g++'.
+MEX-file compilation failed. Further instructions on compiling the MEX-files can be found at http://www.vlfeat.org/matconvnet/install/. Further, you may contact Luca Pion-Tonachini at [address removed] for help. If you solve this issue without help, please consider emailing Luca as the compiled files will likely be useful to other EEGLAB users with similar computers as yourself.
+[Warning: ICLabel: defaulting to uncompiled matlab code (about 80x slower)] 
+ICLabel: saving results...

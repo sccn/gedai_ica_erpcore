@@ -1,0 +1,11 @@
+raw data check, 2026-11-27T16:27:05Z on the compute server
+dataset: /mnt/v1/arno/project_gedai/data/nm000132, commit 289b03612d5fa32856ecfb2b38860be6ca4888fa
+participants: 40
+task flankers: 40 of 40 recordings complete, data files 3981 MB
+task MMN: 40 of 40 recordings complete, data files 3122 MB
+task N170: 40 of 40 recordings complete, data files 3043 MB
+task N2pc: 40 of 40 recordings complete, data files 3108 MB
+task N400: 40 of 40 recordings complete, data files 2280 MB
+task P3: 40 of 40 recordings complete, data files 1979 MB
+recordings (.set): 240 (expected 240)
+missing files: 0

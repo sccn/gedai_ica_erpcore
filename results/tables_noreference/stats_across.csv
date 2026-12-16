@@ -1,0 +1,24 @@
+outcome,family,comparison,n_groups_b_higher,n_groups,n_participants,n_values,mean_difference,ci_low,ci_high,p_mean_difference,p_experiment,converged
+EEGNet balanced accuracy,primary,controlled,2,7,40,248,-0.00392581,-0.00961357,0.00176195,0.176117,0.564283,True
+EEGNet balanced accuracy,primary,native,5,7,40,247,0.0204959,0.0084409,0.0325509,0.000861231,0.00108972,True
+time-resolved accuracy after the baseline,primary,controlled,3,7,40,248,-0.00235303,-0.00474332,3.72572e-05,0.0536795,0.00157004,True
+time-resolved accuracy after the baseline,primary,native,5,7,40,247,0.00185784,-0.00117911,0.0048948,0.230528,0.0563752,True
+ERP effect over its measurement error,primary,controlled,3,7,40,248,-0.0412524,-0.104499,0.0219937,0.201112,9.25649e-07,True
+ERP effect over its measurement error,primary,native,6,7,40,248,0.613193,0.357481,0.868905,2.60211e-06,4.42376e-09,True
+residual blink ratio,primary,controlled,6,6,40,196,0.093435,0.033023,0.153847,0.00243472,0.169185,True
+residual high-frequency power (dB),primary,controlled,0,6,40,240,-2.03482,-2.37698,-1.69265,2.14616e-31,0.758189,True
+ERP effect (microvolts),secondary,controlled,1,7,40,248,-0.257002,-0.36998,-0.144024,8.25248e-06,1.44276e-09,True
+ERP effect (microvolts),secondary,native,1,7,40,248,-0.272919,-0.456284,-0.0895527,0.00353216,3.99342e-06,True
+ERP measurement error (microvolts),secondary,controlled,0,7,40,248,-0.0780717,-0.113097,-0.0430465,1.24937e-05,0.0559927,True
+ERP measurement error (microvolts),secondary,native,0,7,40,248,-0.246483,-0.332578,-0.160388,2.00933e-08,0.000163261,True
+residual horizontal eye movement ratio,secondary,controlled,4,6,40,240,0.0555631,-0.0747834,0.18591,0.403448,0.657816,True
+signal removed,secondary,controlled,6,6,40,240,0.0388776,0.0101871,0.0675681,0.00791004,0.390114,True
+"signal removed, median over channels",secondary,controlled,6,6,40,240,0.0535569,0.0310728,0.0760409,3.03216e-06,0.448702,True
+blink amplitude after cleaning (microvolts),secondary,controlled,6,6,40,196,6.31752,1.74443,10.8906,0.00677705,0.176092,True
+blink amplitude after cleaning (microvolts),secondary,native,5,6,40,195,2.93176,-3.03087,8.89439,0.3352,0.330266,True
+high-frequency power after cleaning (dB),secondary,controlled,0,6,40,240,-2.03479,-2.37695,-1.69262,2.14926e-31,0.757995,True
+high-frequency power after cleaning (dB),secondary,native,3,6,40,240,0.0829375,-0.622844,0.788719,0.817844,0.213237,True
+line noise at 60 Hz after cleaning (dB),secondary,controlled,5,6,40,240,0.0786734,-0.0259441,0.183291,0.140505,0.17347,True
+line noise at 60 Hz after cleaning (dB),secondary,native,4,6,40,240,0.0279901,-0.13164,0.18762,0.731097,0.59118,True
+EEGNet accuracy from the removed signal,control,controlled,0,7,40,248,-0.0297546,-0.0394738,-0.0200354,1.96986e-09,0.00271379,True
+time-resolved accuracy from the removed signal,control,controlled,5,7,40,248,0.0027879,-0.00222659,0.00780239,0.275855,0.556304,True
