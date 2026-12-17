@@ -714,3 +714,46 @@ Written before any number of the rerun is used in a table of this repository.
    personal paths before it is published. It has no license file until the senior
    author chooses one, and the cleaned recordings (42 GB) are not hosted: the raw
    data are public (NEMAR nm000132) and the code computes them again.
+11. **The rerun of point 4 ended, and every table was compared again** (December
+   16). The rerun ended on December 15 without a failure. The reports were run at
+   `a54b890` for both analyses and committed as `df04dab`. The collect step reads
+   3,080 result files in each analysis and 160 of the leakage test, and none of them
+   is a result file of December 2 any more.
+   - **What is the same as on December 2.** The trials, the folds and the decoded
+     recordings of all 3,080 rows of each analysis. The EEGNet score of every
+     recording in 8 of the 11 versions (the two arms, the common stream, the EOG
+     control, the signal removed by ICA, the native GEDAI pipeline, its EOG control
+     and arm A on its own trials). The leakage table, the ERP tables, the artifact
+     tables and the quality tables, to the last printed digit.
+   - **What changed.** The EEGNet score of a few recordings in three versions: the
+     signal removed by GEDAI (6 of 241 recordings with the early average reference,
+     9 of 248 without it, by at most 0.030), the signal removed by the native GEDAI
+     pipeline (31 of 278, by at most 0.047), and the input of the native pipelines (2
+     of 278, by at most 0.0125). The mean change of a version is at most 0.0002. The mean
+     accuracy of the time-resolved decoder after the baseline changed in 42 rows
+     with the early reference and 41 without it, by at most 0.00003.
+   - **Effect on the statistics.** 95 of the 9,195 numbers of the paper changed, all
+     in the third decimal or later: the control that decodes the removed signal with
+     EEGNet, one p value of the same control with the time-resolved decoder, and the
+     post hoc comparisons of the native pipelines. The largest change of a mean
+     difference is 0.0009 (removed signal, P3, with the early reference: -0.0430
+     became -0.0439). The Holm p value of that control in the ERN and the P3 went
+     from 0.032 to 0.029. No p value crosses 0.05 and no count of experiments
+     changes. In the manuscript two numbers of the text changed (0.023 to 0.024 and
+     0.018 to 0.017) and one row in five of the supplementary tables. The PDF and
+     the two Word copies were built again and checked as in point 9.
+   - **Cause, checked on six recordings** (the three with the largest change in each
+     removed-signal version; the epochs of December 2 were cut again with the code
+     of the tag). The epochs differ from those of December 2 by at most 5e-20 V, as
+     in point 2, and the removed signals by at most 8e-20 V. As 32-bit numbers after
+     the standardization, which is what EEGNet receives, the removed signal differs
+     in 1 to 7,416 samples in each of the six recordings (in one sample in four of
+     them). The cleaned epochs of the same recordings differ in none. A removed
+     signal is the difference of two recordings, so the last-bit changes of both add
+     up: about 60% of its samples differ, by 1e-15 to 2e-14 of their value, against
+     about 45% and 2e-16 in the cleaned epochs. One changed sample can be enough for
+     the training to take another path, but it is not always: in one of the six
+     recordings the common stream and the signal removed by ICA also differ in one
+     sample, and their scores did not change. Not checked: the other changed
+     recordings, and whether the code of today gives the scores of December 2 again
+     from the epochs of December 2.

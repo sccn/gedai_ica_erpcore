@@ -24,7 +24,7 @@ time-resolved accuracy after the baseline,primary,native,ERN,ica_native,nativege
 time-resolved accuracy after the baseline,primary,native,LRP,ica_native,nativegedai,36,0.55264,0.557639,0.00499842,-0.00146316,0.0120152,0.240517,19,17,1.4431,0.157882,0.292755,1
 time-resolved accuracy after the baseline,primary,native,MMN,ica_native,nativegedai,40,0.513295,0.514425,0.00112925,-0.00222421,0.00453985,0.101622,19,21,0.642715,0.52417,0.795448,1
 time-resolved accuracy after the baseline,primary,native,N170,ica_native,nativegedai,33,0.565154,0.563681,-0.00147224,-0.00774572,0.00506733,-0.0771657,13,20,-0.443283,0.660544,0.805035,1
-time-resolved accuracy after the baseline,primary,native,N2pc,ica_native,nativegedai,39,0.531789,0.536334,0.00454554,-0.00431607,0.0136338,0.156675,23,16,0.978433,0.334048,0.166766,1
+time-resolved accuracy after the baseline,primary,native,N2pc,ica_native,nativegedai,39,0.531789,0.536334,0.00454508,-0.00431698,0.0136325,0.156658,23,16,0.978331,0.334098,0.166766,1
 time-resolved accuracy after the baseline,primary,native,N400,ica_native,nativegedai,29,0.552854,0.552773,-8.05862e-05,-0.0108698,0.0124735,-0.00241691,11,18,-0.0130154,0.989708,0.392654,1
 time-resolved accuracy after the baseline,primary,native,P3,ica_native,nativegedai,32,0.556517,0.551607,-0.00491013,-0.0141215,0.00432742,-0.182043,12,20,-1.02979,0.311076,0.171616,1
 ERP effect over its measurement error,primary,controlled,ERN,ica,gedai,28,5.13969,4.94624,-0.19345,-0.326352,-0.0798683,-0.572516,11,17,-3.02947,0.00534459,0.0167277,0.0374121
@@ -135,17 +135,17 @@ line noise at 60 Hz after cleaning (dB),secondary,native,N170,ica,nativegedai,40
 line noise at 60 Hz after cleaning (dB),secondary,native,N2pc,ica,nativegedai,40,1.22187,1.24808,0.0262105,-0.224102,0.327266,0.0289412,19,21,0.18304,0.855715,0.443733,1
 line noise at 60 Hz after cleaning (dB),secondary,native,N400,ica,nativegedai,40,1.30347,1.29299,-0.0104809,-0.180247,0.186366,-0.0175268,15,25,-0.110849,0.912304,0.178696,1
 line noise at 60 Hz after cleaning (dB),secondary,native,P3,ica,nativegedai,40,1.33195,1.33946,0.0075135,-0.0952925,0.114488,0.0219072,19,21,0.138553,0.890516,0.744604,1
-EEGNet accuracy from the removed signal,control,controlled,ERN,removed_ica,removed_gedai,28,0.669219,0.594314,-0.0749055,-0.120863,-0.0280359,-0.585249,9,18,-3.09685,0.00452538,0.00425012,0.0316777
+EEGNet accuracy from the removed signal,control,controlled,ERN,removed_ica,removed_gedai,28,0.669219,0.594314,-0.0749055,-0.120863,-0.0280359,-0.585249,9,18,-3.09685,0.00452538,0.00425012,0.0288057
 EEGNet accuracy from the removed signal,control,controlled,LRP,removed_ica,removed_gedai,37,0.534218,0.509966,-0.0242521,-0.0466061,-0.00106367,-0.340683,13,24,-2.07229,0.0454587,0.02863,0.227293
-EEGNet accuracy from the removed signal,control,controlled,MMN,removed_ica,removed_gedai,40,0.505065,0.501705,-0.0033601,-0.0150648,0.0080176,-0.0898613,16,22,-0.568333,0.573067,0.658258,1
-EEGNet accuracy from the removed signal,control,controlled,N170,removed_ica,removed_gedai,35,0.543307,0.530832,-0.0124753,-0.0351349,0.00987322,-0.181485,12,21,-1.07368,0.290528,0.214269,1
-EEGNet accuracy from the removed signal,control,controlled,N2pc,removed_ica,removed_gedai,39,0.522613,0.52708,0.00446644,-0.0166237,0.0260405,0.0651764,18,19,0.407026,0.686272,0.734277,1
+EEGNet accuracy from the removed signal,control,controlled,MMN,removed_ica,removed_gedai,40,0.505065,0.501273,-0.00379212,-0.0155004,0.00759611,-0.101735,15,23,-0.64343,0.523711,0.547278,1
+EEGNet accuracy from the removed signal,control,controlled,N170,removed_ica,removed_gedai,35,0.543307,0.530053,-0.0132545,-0.0359071,0.00888125,-0.193533,11,22,-1.14496,0.260224,0.171626,1
+EEGNet accuracy from the removed signal,control,controlled,N2pc,removed_ica,removed_gedai,39,0.522613,0.52764,0.00502656,-0.0160465,0.0266158,0.0731265,18,19,0.456675,0.650505,0.667225,1
 EEGNet accuracy from the removed signal,control,controlled,N400,removed_ica,removed_gedai,30,0.534841,0.525967,-0.00887347,-0.0386613,0.0197371,-0.106657,14,13,-0.584182,0.563615,0.866446,1
-EEGNet accuracy from the removed signal,control,controlled,P3,removed_ica,removed_gedai,32,0.575954,0.532975,-0.0429785,-0.0705417,-0.0157781,-0.537473,9,22,-3.04041,0.0047726,0.00725891,0.0316777
+EEGNet accuracy from the removed signal,control,controlled,P3,removed_ica,removed_gedai,32,0.575954,0.532047,-0.0439064,-0.0714531,-0.0166373,-0.547717,9,22,-3.09836,0.0041151,0.00645122,0.0288057
 time-resolved accuracy from the removed signal,control,controlled,ERN,removed_ica,removed_gedai,28,0.543338,0.543109,-0.000228964,-0.0191274,0.0175911,-0.00449236,18,10,-0.0237713,0.98121,0.796562,1
-time-resolved accuracy from the removed signal,control,controlled,LRP,removed_ica,removed_gedai,37,0.505082,0.505814,0.000731568,-0.00939105,0.012063,0.0217707,14,23,0.132426,0.895385,0.428414,1
-time-resolved accuracy from the removed signal,control,controlled,MMN,removed_ica,removed_gedai,40,0.504607,0.505377,0.0007704,-0.00362439,0.00523473,0.0531445,19,21,0.336115,0.738586,0.962896,1
+time-resolved accuracy from the removed signal,control,controlled,LRP,removed_ica,removed_gedai,37,0.505082,0.505812,0.000730027,-0.00939106,0.0120613,0.0217245,14,23,0.132145,0.895606,0.428414,1
+time-resolved accuracy from the removed signal,control,controlled,MMN,removed_ica,removed_gedai,40,0.504607,0.505377,0.000770375,-0.00362389,0.00523489,0.0531448,19,21,0.336117,0.738584,0.962896,1
 time-resolved accuracy from the removed signal,control,controlled,N170,removed_ica,removed_gedai,35,0.502567,0.507942,0.005375,-0.00387707,0.0151173,0.184824,22,13,1.09343,0.281891,0.342327,1
-time-resolved accuracy from the removed signal,control,controlled,N2pc,removed_ica,removed_gedai,39,0.509641,0.510177,0.000536538,-0.00881086,0.00947085,0.0182438,20,19,0.113932,0.909891,0.673729,1
+time-resolved accuracy from the removed signal,control,controlled,N2pc,removed_ica,removed_gedai,39,0.509641,0.510178,0.000536949,-0.00881086,0.00947126,0.0182577,20,19,0.114019,0.909823,0.673729,1
 time-resolved accuracy from the removed signal,control,controlled,N400,removed_ica,removed_gedai,30,0.50513,0.514095,0.00896513,-0.00413687,0.0229931,0.233269,18,12,1.27767,0.2115,0.151887,1
 time-resolved accuracy from the removed signal,control,controlled,P3,removed_ica,removed_gedai,32,0.51806,0.519349,0.00128909,-0.01026,0.012404,0.0385911,16,16,0.218304,0.828623,0.803368,1

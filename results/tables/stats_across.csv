@@ -2,7 +2,7 @@ outcome,family,comparison,n_groups_b_higher,n_groups,n_participants,n_values,mea
 EEGNet balanced accuracy,primary,controlled,3,7,40,241,-0.00525329,-0.0112175,0.000710897,0.0842849,0.00772071,True
 EEGNet balanced accuracy,primary,native,7,7,40,237,0.0199736,0.00902479,0.0309224,0.000349552,0.0318848,True
 time-resolved accuracy after the baseline,primary,controlled,4,7,40,241,-0.00011613,-0.00221025,0.00197799,0.913448,0.270415,True
-time-resolved accuracy after the baseline,primary,native,3,7,40,237,0.000558563,-0.00311754,0.00423467,0.765852,0.67882,True
+time-resolved accuracy after the baseline,primary,native,3,7,40,237,0.000558504,-0.00311762,0.00423462,0.765877,0.67885,True
 ERP effect over its measurement error,primary,controlled,4,7,40,241,-0.0582777,-0.112848,-0.0037078,0.036337,0.00378774,True
 ERP effect over its measurement error,primary,native,6,7,40,241,0.760272,0.501449,1.01909,8.55035e-09,1.35506e-05,True
 residual blink ratio,primary,controlled,6,6,38,175,0.204188,0.09808,0.310296,0.00016218,0.259897,True
@@ -20,5 +20,5 @@ high-frequency power after cleaning (dB),secondary,controlled,0,6,40,240,-1.6295
 high-frequency power after cleaning (dB),secondary,native,6,6,40,240,1.41694,0.730171,2.10371,5.25947e-05,0.23824,True
 line noise at 60 Hz after cleaning (dB),secondary,controlled,6,6,40,240,0.124325,0.0724814,0.176169,2.59989e-06,0.0826238,True
 line noise at 60 Hz after cleaning (dB),secondary,native,4,6,40,240,-5.07158e-05,-0.126941,0.126839,0.999375,0.971399,True
-EEGNet accuracy from the removed signal,control,controlled,1,7,40,241,-0.0233377,-0.0347227,-0.0119528,5.87709e-05,0.000360269,True
-time-resolved accuracy from the removed signal,control,controlled,6,7,40,241,0.00254069,-0.00196537,0.00704675,0.269115,0.911823,True
+EEGNet accuracy from the removed signal,control,controlled,1,7,40,241,-0.0235594,-0.034899,-0.0122198,4.65983e-05,0.000330163,True
+time-resolved accuracy from the removed signal,control,controlled,6,7,40,241,0.00254054,-0.00196563,0.0070467,0.269155,0.911808,True

@@ -83,11 +83,11 @@ line noise at 60 Hz after cleaning (dB),N2pc,40,5.84516e-06,3.5071e-05
 line noise at 60 Hz after cleaning (dB),N400,40,0.00938135,0.0187627
 line noise at 60 Hz after cleaning (dB),P3,40,8.25246e-05,0.000330098
 EEGNet accuracy from the removed signal,ERN,29,0.000550576,0.00351038
-EEGNet accuracy from the removed signal,LRP,38,0.00347071,0.0173536
-EEGNet accuracy from the removed signal,MMN,40,0.984094,1
+EEGNet accuracy from the removed signal,LRP,38,0.00384374,0.0192187
+EEGNet accuracy from the removed signal,MMN,40,0.920592,1
 EEGNet accuracy from the removed signal,N170,38,0.243181,0.972724
 EEGNet accuracy from the removed signal,N2pc,37,0.96867,1
-EEGNet accuracy from the removed signal,N400,32,0.349346,1
+EEGNet accuracy from the removed signal,N400,32,0.325186,0.975558
 EEGNet accuracy from the removed signal,P3,34,0.000501483,0.00351038
 time-resolved accuracy from the removed signal,ERN,29,0.162163,1
 time-resolved accuracy from the removed signal,LRP,38,0.741572,1

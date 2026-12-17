@@ -10,7 +10,7 @@ ERN,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.5720
 ERN,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.1903,1.3083,0.11799,0.033339,0.20661,0.41781,0.011786,0.035359,"per recording, shared by ERN and LRP"
 ERN,signal loss,Share of the signal removed,40,0.25464,0.24418,-0.010457,-0.064818,0.040982,-0.060761,0.70285,1,"per recording, shared by ERN and LRP"
 ERN,signal loss,"Share of the signal removed, median over channels",40,0.1471,0.16323,0.016124,-0.022205,0.051648,0.13476,0.39926,0.39926,"per recording, shared by ERN and LRP"
-ERN,control,EEGNet accuracy from the removed signal,28,0.66922,0.59431,-0.074905,-0.12086,-0.028036,-0.58525,0.0045254,0.031678,
+ERN,control,EEGNet accuracy from the removed signal,28,0.66922,0.59431,-0.074905,-0.12086,-0.028036,-0.58525,0.0045254,0.028806,
 ERN,decoding,"Time-resolved decoding, T-sum across participants",28,1670.3,1698.8,28.448,-144.28,117.5,,,,cluster test of the difference: smallest p = 0.995
 ERN,data loss,"Participants with at least 10 trials per class, of 40",40,28,28,,,,,,,same trials in both arms
 ERN,data loss,"Trials kept after clean_rawdata (%), median over participants",40,76.461,76.461,,,,,,,"range 1 to 99, same trials in both arms"
@@ -50,7 +50,7 @@ MMN,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.5549
 MMN,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.3433,1.4287,0.085393,0.017714,0.16941,0.34932,0.033095,0.06619,
 MMN,signal loss,Share of the signal removed,40,0.14072,0.16623,0.025502,-0.020678,0.074302,0.16435,0.30501,1,
 MMN,signal loss,"Share of the signal removed, median over channels",40,0.065001,0.10212,0.037118,0.0069181,0.070114,0.36071,0.028069,0.12917,
-MMN,control,EEGNet accuracy from the removed signal,40,0.50506,0.5017,-0.0033601,-0.015065,0.0080176,-0.089861,0.57307,1,
+MMN,control,EEGNet accuracy from the removed signal,40,0.50506,0.50127,-0.0037921,-0.0155,0.0075961,-0.10174,0.52371,1,
 MMN,decoding,"Time-resolved decoding, T-sum across participants",40,432.96,535.03,102.07,-46.965,202.5,,,,cluster test of the difference: smallest p = 0.351
 MMN,data loss,"Participants with at least 10 trials per class, of 40",40,40,40,,,,,,,same trials in both arms
 MMN,data loss,"Trials kept after clean_rawdata (%), median over participants",40,67.462,67.462,,,,,,,"range 22 to 99, same trials in both arms"
@@ -70,7 +70,7 @@ N170,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.516
 N170,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.2005,1.3655,0.16497,0.10363,0.22963,0.79131,1.2339e-05,7.4037e-05,
 N170,signal loss,Share of the signal removed,40,0.30053,0.33856,0.038026,-0.016252,0.094835,0.2113,0.18917,0.94583,
 N170,signal loss,"Share of the signal removed, median over channels",40,0.17996,0.23469,0.054733,0.01997,0.090073,0.47587,0.0045675,0.027405,
-N170,control,EEGNet accuracy from the removed signal,35,0.54331,0.53083,-0.012475,-0.035135,0.0098732,-0.18149,0.29053,1,
+N170,control,EEGNet accuracy from the removed signal,35,0.54331,0.53005,-0.013255,-0.035907,0.0088813,-0.19353,0.26022,1,
 N170,decoding,"Time-resolved decoding, T-sum across participants",35,798.54,780.84,-17.698,-108.08,119.2,,,,cluster test of the difference: smallest p = 0.730
 N170,data loss,"Participants with at least 10 trials per class, of 40",40,35,35,,,,,,,same trials in both arms
 N170,data loss,"Trials kept after clean_rawdata (%), median over participants",40,67.5,67.5,,,,,,,"range 1 to 100, same trials in both arms"
@@ -90,7 +90,7 @@ N2pc,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.417
 N2pc,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.2219,1.3582,0.13633,0.057923,0.22254,0.51251,0.0024374,0.0097494,
 N2pc,signal loss,Share of the signal removed,40,0.18371,0.19892,0.015212,-0.029039,0.062077,0.10181,0.52342,1,
 N2pc,signal loss,"Share of the signal removed, median over channels",40,0.099517,0.12734,0.027823,0.00091573,0.056526,0.30612,0.060129,0.18039,
-N2pc,control,EEGNet accuracy from the removed signal,39,0.52261,0.52708,0.0044664,-0.016624,0.026041,0.065176,0.68627,1,
+N2pc,control,EEGNet accuracy from the removed signal,39,0.52261,0.52764,0.0050266,-0.016047,0.026616,0.073126,0.6505,1,
 N2pc,decoding,"Time-resolved decoding, T-sum across participants",39,501.29,523.7,22.401,-26.366,121.56,,,,cluster test of the difference: smallest p = 0.502
 N2pc,data loss,"Participants with at least 10 trials per class, of 40",40,39,39,,,,,,,same trials in both arms
 N2pc,data loss,"Trials kept after clean_rawdata (%), median over participants",40,64.062,64.062,,,,,,,"range 5 to 100, same trials in both arms"
@@ -130,7 +130,7 @@ P3,artifacts,"Power at 70 to 110 Hz, dB relative to before cleaning",40,-0.31545
 P3,artifacts,Line noise at 60 Hz after cleaning (dB),40,1.3319,1.5067,0.17475,0.10018,0.25657,0.67477,0.00012203,0.00061014,
 P3,signal loss,Share of the signal removed,40,0.26056,0.28564,0.025087,-0.041199,0.084837,0.12219,0.44431,1,
 P3,signal loss,"Share of the signal removed, median over channels",40,0.16068,0.19322,0.032541,-0.017689,0.076538,0.21255,0.18662,0.37324,
-P3,control,EEGNet accuracy from the removed signal,32,0.57595,0.53297,-0.042979,-0.070542,-0.015778,-0.53747,0.0047726,0.031678,
+P3,control,EEGNet accuracy from the removed signal,32,0.57595,0.53205,-0.043906,-0.071453,-0.016637,-0.54772,0.0041151,0.028806,
 P3,decoding,"Time-resolved decoding, T-sum across participants",32,772.03,727.17,-44.857,-169.09,67.196,,,,cluster test of the difference: smallest p = 0.687
 P3,data loss,"Participants with at least 10 trials per class, of 40",40,32,32,,,,,,,same trials in both arms
 P3,data loss,"Trials kept after clean_rawdata (%), median over participants",40,76,76,,,,,,,"range 0 to 100, same trials in both arms"

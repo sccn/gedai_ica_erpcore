@@ -20,5 +20,5 @@ high-frequency power after cleaning (dB),secondary,controlled,0,6,40,240,-2.0347
 high-frequency power after cleaning (dB),secondary,native,3,6,40,240,0.0829375,-0.622844,0.788719,0.817844,0.213237,True
 line noise at 60 Hz after cleaning (dB),secondary,controlled,5,6,40,240,0.0786734,-0.0259441,0.183291,0.140505,0.17347,True
 line noise at 60 Hz after cleaning (dB),secondary,native,4,6,40,240,0.0279901,-0.13164,0.18762,0.731097,0.59118,True
-EEGNet accuracy from the removed signal,control,controlled,0,7,40,248,-0.0297546,-0.0394738,-0.0200354,1.96986e-09,0.00271379,True
-time-resolved accuracy from the removed signal,control,controlled,5,7,40,248,0.0027879,-0.00222659,0.00780239,0.275855,0.556304,True
+EEGNet accuracy from the removed signal,control,controlled,0,7,40,248,-0.0296659,-0.0393631,-0.0199687,2.02284e-09,0.00267234,True
+time-resolved accuracy from the removed signal,control,controlled,5,7,40,248,0.00278818,-0.00222627,0.00780263,0.275802,0.556316,True
