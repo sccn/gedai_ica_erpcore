@@ -115,6 +115,13 @@ computing threads, so the study fixes 4 threads and a pool of 4 workers
   first complete run revealed and that were repaired before any conclusion was
   written (November 29, 2026).
 
+## License
+
+The code and the result tables of this repository are under the BSD 2-Clause License
+(`LICENSE`), as EEGPrep is. It does not cover the software that `code/setup_software.sh`
+installs, which keeps its own licenses. GEDAI is under the PolyForm Noncommercial
+License 1.0.0.
+
 ## About this public copy
 
 This is a copy of the working repository of the study, made by `code/export_public.sh`
