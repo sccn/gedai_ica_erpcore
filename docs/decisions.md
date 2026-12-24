@@ -975,3 +975,21 @@ four consecutive calls to arm_gedai in the same MATLAB session gave scores
 of 35.994619, 36.013686, 35.995096 and 36.092995. Maximum differences in the
 returned samples, scores by band and thresholds were all zero. This test
 does not identify the cause. The study does not rank methods by SENSAI.
+
+## December 23, 2026. Publication checks for the analysis without rejection
+
+An incomplete set of decoder files could yield plausible models. In a
+test copy, omitting one P3 score for the signal removed by GEDAI gave
+277 observations in each control model. Both fits passed the independent
+numerical check. That check measures how well the model fits the pairs
+it receives. It cannot establish which pairs should have been there.
+
+Check each score table against the individual results and the folds
+reconstructed from the epoch labels. Require the set of participants
+eligible on the filtered input in every experiment for each decoding
+contrast. Check the model inputs for the same pairs. Publish the main
+results and the results with both controls only after the corresponding
+checks succeed. Keep partially decoded controls out of the first report.
+A successful retry replaces the result before clearing the failure marker
+for that task and seed. No eligibility rule, analysis parameter or estimate
+was changed by this revision.

@@ -25,9 +25,26 @@ NAME=$STEP
 [ "$VARIANT" = written ] || NAME=${STEP}_${VARIANT}
 mkdir -p "$ROOT/logs"
 echo "BATCH_STARTED $STEP ($VARIANT) with $N processes, $(date -u +%Y-%m-%dT%H:%M:%SZ), commit $(git -C "$REPO" rev-parse --short HEAD)"
+pids=()
+logs=()
 for i in $(seq 1 "$N"); do
-    bash "$REPO/code/run_matlab.sh" "run_batch('$STEP', $i, $N)" > "$ROOT/logs/batch_${NAME}_${i}of${N}.log" 2>&1 &
+    log="$ROOT/logs/batch_${NAME}_${i}of${N}.log"
+    bash "$REPO/code/run_matlab.sh" "run_batch('$STEP', $i, $N)" > "$log" 2>&1 &
+    pids+=("$!")
+    logs+=("$log")
 done
-wait
-grep -h -E "RUN_BATCH_(DONE|FAILED)" "$ROOT"/logs/batch_"${NAME}"_[0-9]*of"${N}".log
+# A bare wait loses the workers' exit codes. MATLAB also catches individual
+# recording errors, so check its final count even when the worker exited zero.
+failed=0
+for pid in "${pids[@]}"; do
+    wait "$pid" || failed=1
+done
+for log in "${logs[@]}"; do
+    grep -E "^RUN_BATCH_(DONE|FAILED)" "$log"
+    grep -Eq "^RUN_BATCH_DONE .* 0 failed$" "$log" || failed=1
+done
+if [ "$failed" -ne 0 ]; then
+    echo "BATCH_FAILED $STEP ($VARIANT)" >&2
+    exit 1
+fi
 echo "BATCH_FINISHED $STEP ($VARIANT) $(date -u +%Y-%m-%dT%H:%M:%SZ)"

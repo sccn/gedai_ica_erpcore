@@ -1,8 +1,9 @@
 """Read-only checks of the post hoc ICA arm on the compute server (m4d).
 
 Use the queue's GEDAI_OUT. Check recording quality, ERP rows and epoch metadata,
-then rebuild fold fingerprints and score means for each result. Only --stage partial
-permits missing results for the arm. The default also requires the control.
+then rebuild fold fingerprints and score means for each result. After collection,
+check the score tables used for fitting. Only --stage partial permits missing
+ICA results. The default also requires both removed signals.
 """
 
 import argparse
@@ -13,7 +14,10 @@ import pandas as pd
 
 import decoding
 import study
-from run_decoding import NATIVE_OUTDIR, NATIVE_POSTHOC, SUBJECTS, result_file, signature
+from run_decoding import NATIVE_POSTHOC, SUBJECTS, result_file, signature
+
+MAIN = ("nativeinput", "nativegedai", "nativeica")
+CONTROLS = ("removed_nativegedai", "removed_nativeica")
 
 
 def require(condition, context):
@@ -91,7 +95,38 @@ def epoch_metadata(subject, experiment, version):
     return counts, metadata
 
 
-def check_case(subject, experiment, spec, erp, unchanged, totals):
+def score_rows(versions):
+    """Index exactly one row per case and version, including exclusions."""
+    rows = {}
+    for filename in ("decoding_scores.csv", "nativeica_decoding_scores.csv"):
+        table = pd.read_csv(study.TABLES / filename)
+        for row in table[table.version.isin(versions)].itertuples():
+            key = row.subject, row.experiment, row.version
+            require((row.version in NATIVE_POSTHOC) == filename.startswith("nativeica_"), (filename, key))
+            require(key not in rows, f"Duplicate score row: {key}")
+            rows[key] = row
+    expected = {(s, e, v) for s in SUBJECTS for e in study.EXPERIMENTS for v in versions}
+    require(rows.keys() == expected, f"Missing or unexpected score rows: {rows.keys() ^ expected}")
+    return rows
+
+
+def check_score(row, report, classes):
+    """Compare the fitted scores at the six significant digits written by both collectors."""
+    key = row.subject, row.experiment, row.version
+    require(row.pipeline == report["pipeline"] == "native" and row.decoded == report["decoded"], key)
+    require([row.n_first_class, row.n_second_class] == [report["n_trials"][c] for c in classes], key)
+    if not row.decoded:
+        require(row.reason == report["reason"], key)
+        return
+    for name in ("folds_eegnet", "folds_sliding", "n_folds_eegnet", "n_folds_sliding", "removed_nothing"):
+        require(getattr(row, name) == report[name], (key, name))
+    for name in ("eegnet_balanced_accuracy", "sliding_mean_after_baseline"):
+        require(getattr(row, name) == float("%.6g" % report[name]), (key, name))
+    for i, value in enumerate(report["eegnet_folds"], 1):
+        require(getattr(row, f"eegnet_fold_{i}") == float("%.6g" % value), (key, i))
+
+
+def check_case(subject, experiment, spec, erp, unchanged, totals, rows):
     counts, reference = epoch_metadata(subject, experiment, "nativeinput")
     for version in ("nativeica", "nativegedai"):
         other, meta = epoch_metadata(subject, experiment, version)
@@ -122,9 +157,11 @@ def check_case(subject, experiment, spec, erp, unchanged, totals):
             x, _ = study.load_epochs(subject, experiment, "nativeica")
             y, _ = study.load_epochs(subject, experiment, "nativeinput")
             require(np.array_equal(x.data, y.data), f"Unflagged signal changed: {subject} {experiment}")
-    for version in ("nativeinput", "nativegedai", *NATIVE_POSTHOC):
+    for version in totals:
         path = result_file(subject, experiment, version)
-        if version in NATIVE_POSTHOC and not path.exists():
+        failed = result_file(subject, experiment, version, failed=True)
+        require(not failed.exists(), failed)
+        if rows is None and version in NATIVE_POSTHOC and not path.exists():
             continue
         r = json.loads(path.read_text())
         require((r["subject"], r["experiment"], r["version"]) == (subject, experiment, version), path)
@@ -144,8 +181,9 @@ def check_case(subject, experiment, spec, erp, unchanged, totals):
             require(abs(course[times >= spec["after_baseline"]].mean() - r["sliding_mean_after_baseline"]) < 1e-12, path)
             if version == "removed_nativeica" and unchanged:
                 require(r["removed_nothing"] and (scores == 0.5).all() and (course == 0.5).all(), path)
-        if version in NATIVE_POSTHOC:
-            totals[version][int(enough)] += 1
+        if rows is not None:
+            check_score(rows[subject, experiment, version], r, spec["classes"])
+        totals[version][int(enough)] += 1
 
 
 def main():
@@ -155,22 +193,19 @@ def main():
     require(study.VARIANT == "written", "Use GEDAI_VARIANT=written")
     failures = list((study.ROOT / "logs" / "failed").glob("*_nativeica.txt"))
     failures += list((study.OUT_NATIVE_DERIVATIVES / "epochs").glob("sub-*/*_nativeica.failed.txt"))
-    failures += list(NATIVE_OUTDIR.glob("*_nativeica.failed.txt"))
     require(not failures, failures)
     qc = recordings()
     erp = erp_rows()
-    missing = []
+    versions = MAIN if stage == "main" else MAIN + CONTROLS
+    rows = None if stage == "partial" else score_rows(versions)
     for experiment, spec in study.EXPERIMENTS.items():
-        totals = {v: [0, 0] for v in NATIVE_POSTHOC}
+        totals = {v: [0, 0] for v in versions}
         for subject in SUBJECTS:
             unchanged = qc.loc[(subject, spec["task"]), "n_removed"] == 0
-            check_case(subject, experiment, spec, erp.loc[(subject, experiment)], unchanged, totals)
+            check_case(subject, experiment, spec, erp.loc[(subject, experiment)], unchanged, totals, rows)
         for version, (excluded, decoded) in totals.items():
             left = len(SUBJECTS) - excluded - decoded
             print(f"{experiment} {version}: {decoded} decoded, {excluded} excluded, {left} outstanding")
-            if left and (stage == "control" or (stage == "main" and version == "nativeica")):
-                missing.append(f"{experiment} {version}: {left}")
-    require(not missing, f"Missing results: {missing}")
     print(f"Checks passed for stage {stage}")
 
 

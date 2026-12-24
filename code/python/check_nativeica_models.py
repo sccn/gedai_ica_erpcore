@@ -74,9 +74,15 @@ def check_models(folder, stage):
     }:
         raise ValueError("Missing removed signal model")
     checked = models if stage == "control" else main
+    # A model can fit perfectly well after losing a participant in one task.
+    # Both decoders and both controls must use the same pairs as the main arm.
+    reference = blocks.get_group(("norejection", "EEGNet balanced accuracy"))
+    eligible = set(zip(reference.subject, reference.group))
     for row in checked.itertuples():
         key = (row.comparison, row.outcome)
         block = blocks.get_group(key)
+        if row.family in ("decoding", "control") and set(zip(block.subject, block.group)) != eligible:
+            raise ValueError(f"Different participant and experiment pairs for {key}")
         counts = len(block), block.subject.nunique(), block.group.nunique()
         if not row.converged or counts != (row.n_values, row.n_participants, row.n_groups):
             raise ValueError(f"Check convergence and sample counts for {key}")

@@ -160,8 +160,9 @@ def run_task(subject: str, experiment: str, version: str, force: bool = False, s
     With another seed than the planned one, only EEGNet is run."""
     planned = seed == decoding.EEGNET_SEED
     target = result_file(subject, experiment, version, seed=seed)
+    failed = result_file(subject, experiment, version, failed=True, seed=seed)
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists() and not force:
+    if target.exists() and not force and not failed.exists():
         return "skipped"
     spec = study.EXPERIMENTS[experiment]
     start = time.time()
@@ -200,10 +201,15 @@ def run_task(subject: str, experiment: str, version: str, force: bool = False, s
                 report["sliding_timecourse"] = [float(value) for value in course]
                 report["sliding_mean_after_baseline"] = float(course[times >= spec["after_baseline"]].mean())
         report["seconds"] = time.time() - start
-        target.write_text(json.dumps(report))
+        # An interrupted write must not look like a completed task on restart.
+        # An exclusion is also a successful result for this exact task and seed.
+        temporary = target.with_name(target.name + ".part")
+        temporary.write_text(json.dumps(report))
+        temporary.replace(target)
+        failed.unlink(missing_ok=True)
         return "done" if report["decoded"] else "left out"
     except Exception as error:  # the failure is written next to the results, the batch goes on
-        result_file(subject, experiment, version, failed=True, seed=seed).write_text(f"{type(error).__name__}: {error}\n")
+        failed.write_text(f"{type(error).__name__}: {error}\n")
         return f"failed: {subject} {experiment} {version} seed {seed}: {type(error).__name__}: {error}"
 
 
@@ -299,7 +305,10 @@ def main() -> None:
         collect()
         return
     if arguments.only:
-        print(run_task(*arguments.only, force=True, seed=arguments.seed))
+        outcome = run_task(*arguments.only, force=True, seed=arguments.seed)
+        print(outcome)
+        if outcome.startswith("failed:"):
+            raise SystemExit(1)
         print(result_file(*arguments.only, seed=arguments.seed).read_text()[:600])
         return
     if arguments.seed != decoding.EEGNET_SEED and set(arguments.versions) - {"ica", "gedai"}:
@@ -308,6 +317,8 @@ def main() -> None:
     outcomes = Parallel(n_jobs=arguments.jobs, verbose=5)(delayed(run_task)(*task, seed=arguments.seed) for task in tasks)
     for outcome in sorted(set(outcomes)):
         print(f"{outcomes.count(outcome)} tasks: {outcome}")
+    if any(outcome.startswith("failed:") for outcome in outcomes):
+        raise SystemExit(1)
     print("RUN_DECODING_DONE")
 
 

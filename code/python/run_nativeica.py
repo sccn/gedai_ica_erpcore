@@ -240,6 +240,8 @@ def artifacts(jobs: int, parity: bool) -> None:
     print(f"failures: {len(failures)}")
     for message in failures:
         print("  " + message)
+    if failures:
+        raise RuntimeError("Incomplete artifact measurements")
     print("NATIVEICA_ARTIFACTS_DONE")
 
 
@@ -298,26 +300,32 @@ def erp(jobs: int, parity: bool) -> None:
     print(f"failures: {len(failures)}")
     for message in failures:
         print("  " + message)
+    if failures:
+        raise RuntimeError("Incomplete ERP measurements")
     print("NATIVEICA_ERP_DONE")
 
 
 # ------------------------------------------------------------------ decoding tables
 
 
-def collect() -> None:
+def collect(stage: str = "control") -> None:
     """Tables of the result files of nativeica and removed_nativeica, with the columns
     of decoding_scores.csv (run_decoding.py --collect leaves these files out)."""
-    from run_decoding import NATIVE_OUTDIR, NATIVE_POSTHOC, result_file
+    from run_decoding import NATIVE_POSTHOC, result_file
 
-    rows, courses, missing = [], [], {version: 0 for version in NATIVE_POSTHOC}
+    # Never mix a partially completed control into the first publication.
+    versions = [ICA] if stage == "main" else NATIVE_POSTHOC
+    rows, courses = [], []
     for subject in SUBJECTS:
         for experiment in study.EXPERIMENTS:
-            for version in NATIVE_POSTHOC:
+            for version in versions:
                 file = result_file(subject, experiment, version)
-                if not file.exists():
-                    missing[version] += 1
-                    continue
+                failed = result_file(subject, experiment, version, failed=True)
+                if failed.exists():
+                    raise RuntimeError(f"{failed}: {failed.read_text().strip()}")
                 report = json.loads(file.read_text())
+                if (report["subject"], report["experiment"], report["version"]) != (subject, experiment, version):
+                    raise ValueError(f"Wrong result in {file}")
                 classes = study.EXPERIMENTS[experiment]["classes"]
                 row = {key: report[key] for key in ("subject", "experiment", "pipeline", "version", "decoded")}
                 row["n_first_class"] = report["n_trials"].get(classes[0], 0)
@@ -340,15 +348,8 @@ def collect() -> None:
                         | {f"{time_point:.4f}": value for time_point, value in zip(report["times"], report["sliding_timecourse"])}
                     )
                 rows.append(row)
-    if not rows:
-        print(f"no result file of {NATIVE_POSTHOC} yet: nothing written")
-        return
     table = pd.DataFrame(rows)
-    table.to_csv(TABLES / "nativeica_decoding_scores.csv", index=False, float_format=FORMAT)
-    for experiment, part in pd.DataFrame(courses, columns=None if courses else ["experiment"]).groupby("experiment"):
-        part = part.dropna(axis=1, how="all")
-        part[["subject", "experiment", "pipeline", "version", *study.time_columns(part)]].to_csv(TABLES / f"nativeica_decoding_timecourses_{experiment}.csv", index=False, float_format="%.5g")
-    print(f"{len(table)} result files, {int(table['decoded'].sum())} decoded, {int((~table['decoded']).sum())} left out, not there yet: {missing}")
+    print(f"{len(table)} result files, {int(table['decoded'].sum())} decoded, {int((~table['decoded']).sum())} left out")
     # the new versions must share the trials and the folds of the native GEDAI pipeline
     existing = pd.read_csv(TABLES / "decoding_scores.csv")
     reference = existing[existing["version"] == GEDAI].set_index(["subject", "experiment"])
@@ -360,10 +361,12 @@ def collect() -> None:
             same = other["folds_eegnet"] == row["folds_eegnet"] and other["folds_sliding"] == row["folds_sliding"]
         different += not same
     print(f"cases whose trials or folds differ from those of {GEDAI}: {different}")
-    failed = sorted({file for version in NATIVE_POSTHOC for file in NATIVE_OUTDIR.glob(f"*_{version}.failed.txt")})
-    print(f"failure files: {len(failed)}")
-    for file in failed:
-        print(f"  {file.name}: {file.read_text().strip()}")
+    if different:
+        raise ValueError("Inconsistent trials or folds")
+    table.to_csv(TABLES / "nativeica_decoding_scores.csv", index=False, float_format=FORMAT)
+    for experiment, part in pd.DataFrame(courses).groupby("experiment"):
+        part = part.dropna(axis=1, how="all")
+        part[["subject", "experiment", "pipeline", "version", *study.time_columns(part)]].to_csv(TABLES / f"nativeica_decoding_timecourses_{experiment}.csv", index=False, float_format="%.5g")
     print("NATIVEICA_COLLECT_DONE")
 
 
@@ -409,7 +412,7 @@ def with_new_arm(name: str, parity: bool) -> pd.DataFrame:
     return table if parity else pd.concat([table, pd.read_csv(TABLES / f"nativeica_{name}")], ignore_index=True)
 
 
-def statistics(jobs: int, skip_timecourses: bool, parity: bool) -> None:
+def statistics(jobs: int, skip_timecourses: bool, parity: bool, stage: str = "control") -> None:
     from group_stats import NEGATIVE_COMPONENTS, TASK_OF, mixed_model, paired_row, paired_values, timecourse_row
     from paired_revision import CHANCE, MARGIN_SHARE, holm, verdict
 
@@ -427,7 +430,9 @@ def statistics(jobs: int, skip_timecourses: bool, parity: bool) -> None:
     # name of the comparison, version A, version B: the difference is B minus A
     methods = [("norejection", ICA, GEDAI)]  # GEDAI minus ICA + ICLabel, neither with rejection of data
     filtered = [("icanorejection_filtered", FILTERED, ICA), ("gedainative_filtered", FILTERED, GEDAI)]
-    removed = [("norejection", f"removed_{ICA}", f"removed_{GEDAI}")]
+    removed = [("norejection", f"removed_{ICA}", f"removed_{GEDAI}")] if stage == "control" else []
+    eligible = erp_table[erp_table.version == FILTERED]
+    expected = {e: set(eligible.loc[eligible.experiment == e, "subject"]) for e in experiments}
     # outcome, family, table, key column, groups, value column, comparisons, margin rule
     outcomes = [
         ("EEGNet balanced accuracy", "decoding", decoding_table, "experiment", experiments, "eegnet_balanced_accuracy", methods + filtered, True),
@@ -452,6 +457,8 @@ def statistics(jobs: int, skip_timecourses: bool, parity: bool) -> None:
             block, long = [], []
             for group in groups:
                 a, b, subjects = paired_values(table, key, group, column, version_a, version_b)
+                if not parity and family in ("decoding", "control") and set(subjects) != expected[group]:
+                    raise ValueError(f"Incomplete pairs for {group} {outcome} {comparison}: {set(subjects) ^ expected[group]}")
                 if len(subjects) < 3:
                     continue
                 row = {"outcome": outcome, "family": family, "comparison": comparison, "group": group, "version_a": version_a, "version_b": version_b, **paired_row(a, b)}
@@ -507,9 +514,12 @@ def statistics(jobs: int, skip_timecourses: bool, parity: bool) -> None:
     jobs_list = []
     for experiment in experiments:
         files = [TABLES / f"decoding_timecourses_{experiment}.csv", TABLES / f"nativeica_decoding_timecourses_{experiment}.csv"]
-        if all(file.exists() for file in files):
-            table = pd.concat([pd.read_csv(file) for file in files], ignore_index=True)
-            jobs_list.append((experiment, "norejection", ICA, GEDAI, table))
+        table = pd.concat([pd.read_csv(file) for file in files], ignore_index=True)
+        for version in (ICA, GEDAI):
+            subjects = table.loc[table.version == version, "subject"]
+            if subjects.duplicated().any() or set(subjects) != expected[experiment]:
+                raise ValueError(f"Incomplete time courses for {experiment} {version}")
+        jobs_list.append((experiment, "norejection", ICA, GEDAI, table))
     rows = Parallel(n_jobs=jobs)(delayed(timecourse_row)(*job) for job in jobs_list)
     courses = pd.DataFrame([row for row in rows if row is not None])
     courses.to_csv(TABLES / "nativeica_stats_timecourse.csv", index=False, float_format=FORMAT)
@@ -527,6 +537,8 @@ def main() -> None:
     parser.add_argument("--erp", action="store_true")
     parser.add_argument("--collect", action="store_true")
     parser.add_argument("--stats", action="store_true")
+    parser.add_argument("--stage", choices=("main", "control"), default="control",
+                        help="use main for --collect and --stats before decoding the removed signal")
     parser.add_argument("--skip-timecourses", action="store_true")
     parser.add_argument("--pilot", nargs=2, metavar=("SUBJECT", "EXPERIMENT"))
     parser.add_argument("--parity", action="store_true", help="only compute the rows of the study again and compare them; nothing written")
@@ -543,9 +555,9 @@ def main() -> None:
     if arguments.erp:
         erp(arguments.jobs, arguments.parity)
     if arguments.collect:
-        collect()
+        collect(arguments.stage)
     if arguments.stats:
-        statistics(arguments.jobs, arguments.skip_timecourses, arguments.parity)
+        statistics(arguments.jobs, arguments.skip_timecourses, arguments.parity, arguments.stage)
 
 
 if __name__ == "__main__":

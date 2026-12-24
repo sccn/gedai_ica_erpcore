@@ -155,16 +155,29 @@ cd code/python
 To check the saved files without changing them, use the same `GEDAI_ROOT` and
 `GEDAI_OUT` as the run. From `code/python` in the m4d environment, run
 `python check_nativeica.py --stage partial` while decoding is in progress.
-Use `--stage main` to require all 280 ICA results. Run `python check_nativeica.py`
-without options to require all 280 control results as well. An exclusion has its
-own result file. The check recounts flagged components, compares trial counts
-and events, reconstructs the folds and checks the reported accuracy means.
+After collection, the default check requires 280 cases for each of the input,
+both cleaned signals and both removed signals. An exclusion has its own result
+file. The check recounts flagged components, compares trial counts and events,
+reconstructs the folds and compares the score tables with the individual files.
+
+For the earlier stage without the removed signals, pass `--stage main` to
+collection, the data check, statistics and the model check. This writes tables
+for the cleaned signals only. The queue skips that intermediate publication
+when the tables already include controls. A failed task stops its batch after
+the other workers return. Rerun it after fixing the input. A successful retry
+clears its failure file, including when there are too few trials to decode.
 
 The separate `check_nativeica_models.py` needs only the participant and model
 tables. It fits the same random intercept model independently by profiling
 the ratio of participant to residual variance. It compares the mean difference
 and its standard error with the reported fit. Use `--stage main` for the 21
 models before the control results, or omit it to require both controls too.
+
+With the completed results in place, run `bash code/test_nativeica.sh` from
+the repository root with the same environment. It tests a failed command at
+each publication stage, a missing input followed by a retry, and missing
+control files and rows. It works on temporary copies and reads the original
+epochs without editing them. It does not publish anything.
 
 ## Seeds and repeatability
 

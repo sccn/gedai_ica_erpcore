@@ -10,8 +10,8 @@
 # decoding of the arm, its tables and statistics, then the control that decodes what the
 # arm removed, and the tables again.
 # Every step skips what is done, so the queue can be stopped and started again.
-# The new tables (results/qc/recordings_nativeica.csv, results/tables/nativeica_*.csv)
-# are committed with their paths and pushed after each of the two statistics steps.
+# Publish only after checking the results and model fits for that stage. On a
+# rerun, never replace a table containing controls with a main-only table.
 # MATLAB on the compute server has an online license: it starts only while the sign-in of the
 # MathWorks account is valid. When MATLAB asks for the sign-in, the queue waits (line
 # NATIVEICA_WAITING_MATLAB) and starts by itself once someone has signed in
@@ -22,7 +22,7 @@
 # Lines to look for in the log: NATIVEICA_STEP (progress), NATIVEICA_PILOT_PASSED,
 # NATIVEICA_MAIN_DONE (tables of the arm pushed), NATIVEICA_STOPPED (a check failed,
 # nothing more is computed), NATIVEICA_GIT_FAILED, and NATIVEICA_FINISHED at the end.
-set -uo pipefail
+set -Eeuo pipefail
 
 # the whole queue is one function, read by bash before it runs: a `git pull` that
 # rewrites this file while the queue waits or computes cannot change what it does
@@ -94,27 +94,24 @@ main() {
 
     step "decoding of the arm, planned seed"
     decode nativeica
-    step "tables and statistics of the arm"
-    $PY run_nativeica.py --collect
-    room
-    $PY run_nativeica.py --stats --jobs "$JOBS" 2>&1 | quiet
-    publish "results: tables of ICA without rejection"
-    echo "NATIVEICA_MAIN_DONE $(now)"
+    local scores="$REPO/results/tables/nativeica_decoding_scores.csv"
+    if [ -f "$scores" ] && grep -q ',removed_nativeica,' "$scores"; then
+        step "control table already present, publish once after checking both stages together"
+    else
+        report main "results: tables of ICA without rejection"
+        echo "NATIVEICA_MAIN_DONE $(now)"
+    fi
 
     step "control: decoding of what the arm removed"
     decode removed_nativeica
-    step "tables and statistics again, with the control"
-    $PY run_nativeica.py --collect
-    room
-    $PY run_nativeica.py --stats --jobs "$JOBS" 2>&1 | quiet
-    publish "results: ICA without rejection, control"
+    report control "results: ICA without rejection, control"
     echo "NATIVEICA_FINISHED $(now)"
 }
 
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 step() { echo "NATIVEICA_STEP $(now) $*"; }
 stop() { echo "NATIVEICA_STOPPED $(now): $*"; exit 1; }
-quiet() { grep -v -E "^\[Parallel|Warning|warn|WARNING|run_backward"; }
+quiet() { sed -E '/^\[Parallel|Warning|warn|WARNING|run_backward/d'; }
 
 # sets JOBS to the number of tasks the queue may run side by side now. It is called
 # between two steps, when the queue computes nothing: what runs outside its own session
@@ -134,7 +131,7 @@ room() {
 
 # MATLAB starts without asking anything: no input is ever given to it
 matlab_starts() {
-    timeout 300 /usr/local/bin/matlab -batch "disp('MATLAB_STARTS')" < /dev/null 2>&1 | grep -q "^MATLAB_STARTS$"
+    timeout 300 /usr/local/bin/matlab -batch "disp('MATLAB_STARTS')" < /dev/null 2>&1 | grep "^MATLAB_STARTS$" >/dev/null
 }
 
 # waits until MATLAB starts. It is tried again when the file of the sign-in changes,
@@ -168,20 +165,48 @@ decode() {
     done
 }
 
+# Do not call this function in an if or an &&/|| list: that disables errexit
+# inside the function, including the pipelines that filter progress messages.
+report() {
+    local stage=$1
+    step "collect, check and fit $stage"
+    "$PY" run_nativeica.py --collect --stage "$stage"
+    "$PY" check_nativeica.py --stage "$stage"
+    room
+    "$PY" run_nativeica.py --stats --stage "$stage" --jobs "$JOBS" 2>&1 | quiet
+    "$PY" check_nativeica_models.py --stage "$stage"
+    publish "$2"
+}
+
 # commit the new tables with their paths, and push them
-publish() {
-    (
-        cd "$REPO" || exit 1
-        git add results/qc/recordings_nativeica.csv results/tables/nativeica_*.csv
-        if git diff --cached --quiet -- results/qc/recordings_nativeica.csv results/tables; then
+publish() (
+    trap 'echo "NATIVEICA_GIT_FAILED $(now): check the local commit and upstream branch in $REPO"; exit 1' ERR
+    cd "$REPO"
+    local files=(results/qc/recordings_nativeica.csv results/tables/nativeica_*.csv)
+    local ahead tested
+    git add -- "${files[@]}"
+    if git diff --cached --quiet -- "${files[@]}"; then
+        # A refused push leaves a clean working tree with one unpublished commit.
+        ahead=$(git rev-list --count '@{upstream}..HEAD')
+        if [ "$ahead" -eq 0 ]; then
             echo "NATIVEICA_GIT $(now) nothing new to commit"
             exit 0
         fi
-        git commit -q -m "$1" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -- results/qc/recordings_nativeica.csv results/tables/nativeica_*.csv \
-            && git pull -q --rebase --autostash && git push -q \
-            && echo "NATIVEICA_GIT $(now) pushed $(git rev-parse --short HEAD)" \
-            || echo "NATIVEICA_GIT_FAILED $(now): the tables are on disk in $REPO/results, commit or push refused"
-    )
-}
+        if [ "$ahead" -ne 1 ] || [ "$(git log -1 --format=%s)" != "$1" ]; then
+            echo "NATIVEICA_GIT_FAILED $(now): unrelated commits pending in $REPO"
+            exit 1
+        fi
+    else
+        git commit -q -m "$1" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -- "${files[@]}"
+    fi
+    tested=$(git rev-parse HEAD)
+    git pull -q --rebase --autostash
+    git diff --quiet "$tested" HEAD -- results/qc results/tables
+    git push -q
+    echo "NATIVEICA_GIT $(now) pushed $(git rev-parse --short HEAD)"
+)
 
-main "$@"
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    trap 'stop "command failed on line $LINENO (exit $?)"' ERR
+    main "$@"
+fi
