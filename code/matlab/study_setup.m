@@ -73,3 +73,7 @@ for iFunc = 1:numel(funcs)
     end
     cfg.functions(iFunc, :) = { funcs{iFunc} location };
 end
+
+% Keep the November settings local to this configuration. The extra ICA
+% comparison temporarily overrides them inside run_native_ica.
+cfg.options_guard = study_eeglab_options(cfg, false);

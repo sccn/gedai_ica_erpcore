@@ -310,30 +310,54 @@ def figure_erp() -> None:
     course_panels("erp_waves", ["common", "ica", "gedai"], "figure_erp", "difference wave (µV)")
 
 
+def side_colors(horizontal: pd.Series, vertical: pd.Series) -> np.ndarray:
+    """Colour of each point by its side of the diagonal: the colour of GEDAI above it
+    (GEDAI has the larger value), that of ICA + ICLabel below it, grey on it."""
+    return np.where(vertical > horizontal, VERMILION, np.where(vertical < horizontal, BLUE, GREY))
+
+
+def side_counts(axis: plt.Axes, horizontal: pd.Series, vertical: pd.Series, fontsize: float) -> None:
+    """Number of points above the diagonal (top left) and below it (bottom right)."""
+    axis.text(0.04, 0.97, str(int((vertical > horizontal).sum())), transform=axis.transAxes, color=VERMILION, fontsize=fontsize, va="top", ha="left")
+    axis.text(0.96, 0.03, str(int((vertical < horizontal).sum())), transform=axis.transAxes, color=BLUE, fontsize=fontsize, va="bottom", ha="right")
+
+
+def side_legend(figure: plt.Figure, fontsize: float) -> None:
+    """Legend of the two colours, under the panels."""
+    handles = [plt.Line2D([], [], marker="o", linestyle="", markersize=3, color=color) for color in (VERMILION, BLUE)]
+    labels = ["above the diagonal: larger value with GEDAI (count at top left)", "below the diagonal: larger value with ICA + ICLabel (count at bottom right)"]
+    figure.legend(handles, labels, loc="lower center", ncol=1, fontsize=fontsize, handletextpad=0.3, borderaxespad=0.2)
+
+
 def scatter_panel(axis: plt.Axes, artifacts: pd.DataFrame, column: str, name: str, limits: tuple[float, float] | None = None) -> None:
-    """One point per recording: arm A on the horizontal axis, arm B on the vertical one."""
+    """One point per recording: arm A on the horizontal axis, arm B on the vertical one.
+    The colour and the two counts say on which side of the diagonal a recording lies
+    (read on the values themselves, before they are drawn on the border)."""
     values = artifacts[artifacts["version"].isin(["ica", "gedai"])].pivot(index=["subject", "task"], columns="version", values=column).dropna()
     if limits is None:
         both = values.to_numpy().ravel()
         limits = (min(0.0, np.percentile(both, 0.5)), np.percentile(both, 99.5))
     axis.plot(limits, limits, color=BLACK, linewidth=0.5, linestyle=":")
-    axis.scatter(values["ica"].clip(*limits), values["gedai"].clip(*limits), s=5, color=GREY, alpha=0.6, linewidth=0)
+    axis.scatter(values["ica"].clip(*limits), values["gedai"].clip(*limits), s=5, c=side_colors(values["ica"], values["gedai"]), alpha=0.6, linewidth=0)
+    side_counts(axis, values["ica"], values["gedai"], 7)
     axis.set(xlim=limits, ylim=limits, xlabel=f"ICA + ICLabel ({len(values)} recordings)", ylabel="GEDAI", title=name)
     axis.set_aspect("equal")
 
 
 def figure_artifacts(variant: str = "written") -> None:
-    """Residual artifacts and signal removed, one point per recording."""
+    """Residual artifacts and signal removed, one point per recording. Each title says
+    what a lower or a higher value means, so the reader knows which side to look at."""
     artifacts = table(variant, "artifact_measures.csv")
-    figure, axes = plt.subplots(2, 2, figsize=(5.2, 5.2))
+    figure, axes = plt.subplots(2, 2, figsize=(5.2, 5.9))
     axes = axes.ravel()
-    scatter_panel(axes[0], artifacts, "blink_ratio", "residual blink ratio", (0, 1.5))
-    scatter_panel(axes[1], artifacts, "heog_r2_ratio", "residual horizontal eye movement ratio", (0, 2.0))
-    scatter_panel(axes[2], artifacts, "hf_db_re_before", "70 to 110 Hz power, dB relative to before")
-    scatter_panel(axes[3], artifacts, "signal_removed_median_channel", "share of the signal removed", (0, 1))
+    scatter_panel(axes[0], artifacts, "blink_ratio", "residual blink ratio\n(lower: less blink left)", (0, 1.5))
+    scatter_panel(axes[1], artifacts, "heog_r2_ratio", "residual horizontal eye movement ratio\n(lower: less left)", (0, 2.0))
+    scatter_panel(axes[2], artifacts, "hf_db_re_before", "70 to 110 Hz power, dB relative to before\n(lower: more removed)")
+    scatter_panel(axes[3], artifacts, "signal_removed_median_channel", "share of the signal removed\n(higher: more removed)", (0, 1))
     for axis, letter in zip(axes, "ABCD"):
         axis.text(-0.28, 1.06, letter, transform=axis.transAxes, fontsize=11, fontweight="bold", va="bottom", ha="left")
-    figure.tight_layout()
+    figure.tight_layout(rect=(0, 0.07, 1, 1))
+    side_legend(figure, 7)
     save(figure, "figure_artifacts" + SUFFIX[variant])
 
 
@@ -406,7 +430,9 @@ def figure_controls() -> None:
 
 def figure_paired(variant: str = "written") -> None:
     """Participant-level results of the two arms against each other: one point per
-    participant, EEGNet accuracy (top: the mean over the EEGNet seeds of
+    participant, coloured by its side of the diagonal with the count of each side (in both
+    rows a larger value is better, so a point below the diagonal favors ICA + ICLabel),
+    EEGNet accuracy (top: the mean over the EEGNet seeds of
     paired_revision.py when it exists, with dashed lines at plus and minus the margin of
     the experiment) and ERP effect over its measurement error (bottom, with the sign of
     the component so that larger is a stronger effect)."""
@@ -421,7 +447,7 @@ def figure_paired(variant: str = "written") -> None:
     erp = erp[erp["enough_trials"]].copy()
     negative = ["ERN", "LRP", "MMN", "N170", "N2pc", "N400"]  # as in group_stats.py
     erp["effect"] = np.where(erp["experiment"].isin(negative), -1.0, 1.0) * erp["amplitude_over_sme"]
-    figure, axes = plt.subplots(2, 7, figsize=(WIDTH, 2.6))
+    figure, axes = plt.subplots(2, 7, figsize=(WIDTH, 3.0))
     for row, (frame, column) in enumerate(((scores, "eegnet_balanced_accuracy"), (erp, "effect"))):
         for axis, experiment in zip(axes[row], EXPERIMENTS):
             values = wide(frame, "experiment", experiment, column, ["ica", "gedai"])
@@ -432,7 +458,8 @@ def figure_paired(variant: str = "written") -> None:
             if row == 0 and margins is not None and experiment in margins.index:
                 for shift in (-margins.loc[experiment, "margin"], margins.loc[experiment, "margin"]):
                     axis.plot(limits, np.array(limits) + shift, color=BLACK, linewidth=0.4, linestyle="--")
-            axis.scatter(values["ica"], values["gedai"], s=6, color=GREY, alpha=0.7, linewidth=0)
+            axis.scatter(values["ica"], values["gedai"], s=6, c=side_colors(values["ica"], values["gedai"]), alpha=0.7, linewidth=0)
+            side_counts(axis, values["ica"], values["gedai"], 5)
             axis.set(xlim=limits, ylim=limits)
             axis.set_aspect("equal")
             axis.tick_params(labelsize=5, length=2)
@@ -445,7 +472,8 @@ def figure_paired(variant: str = "written") -> None:
         axis.set_xlabel("ICA + ICLabel", fontsize=7)
     axes[0, 0].text(-0.75, 1.12, "A", transform=axes[0, 0].transAxes, fontsize=11, fontweight="bold", va="bottom", ha="left")
     axes[1, 0].text(-0.75, 1.12, "B", transform=axes[1, 0].transAxes, fontsize=11, fontweight="bold", va="bottom", ha="left")
-    figure.tight_layout(w_pad=0.3)
+    figure.tight_layout(w_pad=0.3, rect=(0, 0.11, 1, 1))
+    side_legend(figure, 6)
     save(figure, "figure_paired" + SUFFIX[variant])
 
 

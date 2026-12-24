@@ -9,7 +9,8 @@ function run_batch(step, iProcess, nProcesses)
 %
 % Inputs:
 %   step       - 'controlled' (run_recording: common stream and both arms),
-%                'native' (run_native_gedai), 'loss' (loss_diagnostic),
+%                'native' (run_native_gedai), 'nativeica' (run_native_ica: ICA and
+%                ICLabel without rejection, post hoc, after 'native'), 'loss' (loss_diagnostic),
 %                'lossnoref' (loss_diagnostic without the first average reference) or
 %                'leakage' (run_leakage: the 40 N170 recordings only)
 %   iProcess   - number of this process, 1 to nProcesses
@@ -30,6 +31,7 @@ list = list(iProcess:nProcesses:end, :);
 switch step
     case 'controlled', usesPool = true;  marker = @(subject, task) fullfile(cfg.derivatives, subject, sprintf('%s_task-%s_qc.json', subject, task));
     case 'native',     usesPool = true;  marker = @(subject, task) fullfile(cfg.derivatives_native, subject, sprintf('%s_task-%s_desc-nativegedai_qc.json', subject, task));
+    case 'nativeica',  usesPool = false; marker = @(subject, task) fullfile(cfg.derivatives_native, subject, sprintf('%s_task-%s_desc-nativeica_qc.json', subject, task));
     case 'loss',       usesPool = false; marker = @(subject, task) fullfile(cfg.derivatives_native, 'diagnostic', sprintf('%s_task-%s_loss.json', subject, task));
     case 'lossnoref',  usesPool = false; marker = @(subject, task) fullfile(cfg.derivatives_native, 'diagnostic', sprintf('%s_task-%s_loss_noreference.json', subject, task));
     case 'leakage',    usesPool = true;  marker = @(subject, task) fullfile(cfg.derivatives, 'leakage', subject, sprintf('%s_task-%s_leakage_qc.json', subject, task));
@@ -64,6 +66,7 @@ for iRec = 1:size(list, 1)
         switch step
             case 'controlled', run_recording(subject, task, 'full', cfg);
             case 'native',     run_native_gedai(subject, task, cfg);
+            case 'nativeica',  run_native_ica(subject, task, cfg);
             case 'loss',       loss_diagnostic(subject, task, cfg);
             case 'lossnoref',  loss_diagnostic(subject, task, cfg, false);
             case 'leakage',    run_leakage(subject, cfg);

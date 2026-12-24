@@ -53,9 +53,9 @@ check_same(INab, Bab, 'native GEDAI after the branch');
 inputSS = sum(double(INab.data(:)).^2);
 qc.gedai.signal_removed = sum((double(INab.data(:)) - double(Bab.data(:))).^2) / inputSS;
 
-pop_saveset(INab, 'filename', [ base '_desc-nativeinput_eeg.set' ], 'filepath', outdir);
-pop_saveset(Bab,  'filename', [ base '_desc-nativegedai_eeg.set' ], 'filepath', outdir);
-pop_saveset(EOG,  'filename', [ base '_desc-nativeeog_eeg.set' ],   'filepath', outdir);
+pop_saveset(INab, 'filename', [ base '_desc-nativeinput_eeg.set' ], 'filepath', outdir, 'savemode', 'twofiles');
+pop_saveset(Bab,  'filename', [ base '_desc-nativegedai_eeg.set' ], 'filepath', outdir, 'savemode', 'twofiles');
+pop_saveset(EOG,  'filename', [ base '_desc-nativeeog_eeg.set' ],   'filepath', outdir, 'savemode', 'twofiles');
 
 qc.seconds_all = toc(tAll);
 fid = fopen(fullfile(outdir, [ base '_desc-nativegedai_qc.json' ]), 'w');

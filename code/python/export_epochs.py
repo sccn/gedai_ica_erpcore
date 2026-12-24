@@ -12,6 +12,9 @@ Versions, as in run_decoding.py:
     native       nativeinput (gives the trial list), nativegedai, nativeeog
     leakage      N170, pipeline as written: icasealed1..5, gedaisealed1..5, on the
                  trial list of common
+    nativeica    nativeica (ICA and ICLabel without rejection, post hoc, docs/decisions.md,
+                 December 17, 2026), on the trial list of nativeinput. The epochs of
+                 nativeinput are read and checked against the file on disk, not written.
 The trial list of a group is built once, on its first version, and every other version
 must give the same events. Arm A must also give the same list when it is read alone,
 because the native EEGLAB pipeline (ica_native in run_decoding.py) uses its epochs.
@@ -21,6 +24,7 @@ Run on the compute server with the Python of software/envs/eegprep, from code/py
     python export_epochs.py --jobs 24                 # everything that is missing
     GEDAI_VARIANT=noreference python export_epochs.py --jobs 24
     python export_epochs.py --only sub-001 P3         # one participant and experiment
+    python export_epochs.py --jobs 24 --group nativeica   # one group only
     python export_epochs.py --check                   # counts the files and the failures
 """
 
@@ -35,13 +39,23 @@ import study
 
 SUBJECTS = [f"sub-{number:03d}" for number in range(1, 41)]
 MIN_TRIALS_PER_CLASS = 10  # docs/parameters.md section 8.4 (decoding.MIN_TRIALS_PER_CLASS)
-GROUPS = {"controlled": ("common", "ica", "gedai", "eog"), "native": ("nativeinput", "nativegedai", "nativeeog")}
+GROUPS = {"controlled": ("common", "ica", "gedai", "eog"), "native": ("nativeinput", "nativegedai", "nativeeog"), "nativeica": ("nativeinput", "nativeica")}
+# groups whose first version belongs to another group: it gives the trial list, its
+# epochs must equal the file already on disk, and it is not written again
+FIRST_READ_ONLY = ("nativeica",)
+VARIANT_FREE_GROUPS = ("native", "nativeica")  # exported once, with the pipeline as written
 LEAKAGE_EXPERIMENT = "N170"
 SEALED = tuple(f"{arm}sealed{fold}" for arm in ("ica", "gedai") for fold in range(1, 6))
 
 
 def failure_file(subject: str, experiment: str, group: str):
     return study.epochs_file(subject, experiment, GROUPS[group][0]).with_name(f"{subject}_{experiment}_{group}.failed.txt")
+
+
+def written_versions(experiment: str, group: str) -> tuple[str, ...]:
+    """Versions whose epochs files the group writes."""
+    versions = versions_of(experiment, group)
+    return versions[1:] if group in FIRST_READ_ONLY else versions
 
 
 def versions_of(experiment: str, group: str) -> tuple[str, ...]:
@@ -57,11 +71,13 @@ def export_group(subject: str, experiment: str, group: str, force: bool = False)
     """Write the epochs files of one participant, experiment and group."""
     task = study.EXPERIMENTS[experiment]["task"]
     versions = versions_of(experiment, group)
-    if group == "native" and study.VARIANT != "written":
+    if group in VARIANT_FREE_GROUPS and study.VARIANT != "written":
         return "skipped"  # the native GEDAI pipeline is exported once, with the pipeline as written
     if not study.clean_file(subject, task, versions[0]).exists():
         return f"no recording: {group}"
-    files = {version: study.epochs_file(subject, experiment, version) for version in versions}
+    if group in FIRST_READ_ONLY and not all(study.clean_file(subject, task, version).exists() for version in versions[1:]):
+        return f"no recording: {group}"
+    files = {version: study.epochs_file(subject, experiment, version) for version in written_versions(experiment, group)}
     if all(file.exists() for file in files.values()) and not force:
         return "skipped"
     failed = failure_file(subject, experiment, group)
@@ -71,6 +87,13 @@ def export_group(subject: str, experiment: str, group: str, force: bool = False)
         counts = study.trial_counts(reference_recording, experiment, subject, starts)
         enough = min(counts.values()) >= MIN_TRIALS_PER_CLASS
         reference = study.make_epochs(reference_recording, experiment, subject, starts) if enough else None
+        if group in FIRST_READ_ONLY:
+            saved, saved_counts = study.load_epochs(subject, experiment, versions[0])
+            same = saved_counts == counts and (saved is None) == (reference is None)
+            if same and reference is not None:
+                same = np.array_equal(saved.events, reference.events) and np.array_equal(saved.data, reference.data)
+            if not same:
+                raise RuntimeError(f"{versions[0]}: its epochs differ from the file on disk")
         for version in versions:
             if version == versions[0]:
                 epochs = reference
@@ -86,7 +109,8 @@ def export_group(subject: str, experiment: str, group: str, force: bool = False)
                 epochs = study.make_epochs(recording, experiment, subject, starts) if enough else None
                 if enough and (not np.array_equal(epochs.events, reference.events) or epochs.event_id != reference.event_id):
                     raise RuntimeError(f"{version}: the trials differ from those of {versions[0]}")
-            study.save_epochs(files[version], epochs, counts)
+            if version in files:
+                study.save_epochs(files[version], epochs, counts)
         failed.unlink(missing_ok=True)
         return "done" if enough else "left out (fewer than 10 trials in a class)"
     except Exception as error:  # the failure is written next to the files, the batch goes on
@@ -101,9 +125,11 @@ def check() -> None:
     for subject in SUBJECTS:
         for experiment in study.EXPERIMENTS:
             for group in GROUPS:
-                if group == "native" and study.VARIANT != "written":
+                if group in VARIANT_FREE_GROUPS and study.VARIANT != "written":
                     continue
-                for version in versions_of(experiment, group):
+                if group in FIRST_READ_ONLY and not study.clean_file(subject, study.EXPERIMENTS[experiment]["task"], GROUPS[group][1]).exists():
+                    continue  # a post hoc group that was not computed is not counted as missing
+                for version in written_versions(experiment, group):
                     exists = study.epochs_file(subject, experiment, version).exists()
                     present += exists
                     missing += not exists
@@ -120,15 +146,17 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--only", nargs=2, metavar=("SUBJECT", "EXPERIMENT"))
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--group", choices=list(GROUPS), help="one group only (default: all)")
     arguments = parser.parse_args()
     if arguments.check:
         check()
         return
+    groups = [arguments.group] if arguments.group else list(GROUPS)
     if arguments.only:
-        for group in GROUPS:
+        for group in groups:
             print(group, export_group(*arguments.only, group, force=True))
         return
-    tasks = [(subject, experiment, group) for subject in SUBJECTS for experiment in study.EXPERIMENTS for group in GROUPS]
+    tasks = [(subject, experiment, group) for subject in SUBJECTS for experiment in study.EXPERIMENTS for group in groups]
     outcomes = Parallel(n_jobs=arguments.jobs)(delayed(export_group)(*task) for task in tasks)
     for outcome in sorted(set(outcomes)):
         print(f"{outcomes.count(outcome)} groups: {outcome}")

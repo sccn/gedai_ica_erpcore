@@ -63,11 +63,11 @@ inputSS = sum(double(COMab.data(:)).^2);
 qc.ica.signal_removed   = sum((double(COMab.data(:)) - double(Aab.data(:))).^2) / inputSS;
 qc.gedai.signal_removed = sum((double(COMab.data(:)) - double(Bab.data(:))).^2) / inputSS;
 
-pop_saveset(COM,   'filename', [ base '_desc-branch_eeg.set' ], 'filepath', outdir);
-pop_saveset(COMab, 'filename', [ base '_desc-common_eeg.set' ], 'filepath', outdir);
-pop_saveset(Aab,   'filename', [ base '_desc-ica_eeg.set' ],    'filepath', outdir);
-pop_saveset(Bab,   'filename', [ base '_desc-gedai_eeg.set' ],  'filepath', outdir);
-pop_saveset(EOG,   'filename', [ base '_desc-eog_eeg.set' ],    'filepath', outdir);
+pop_saveset(COM,   'filename', [ base '_desc-branch_eeg.set' ], 'filepath', outdir, 'savemode', 'twofiles');
+pop_saveset(COMab, 'filename', [ base '_desc-common_eeg.set' ], 'filepath', outdir, 'savemode', 'twofiles');
+pop_saveset(Aab,   'filename', [ base '_desc-ica_eeg.set' ],    'filepath', outdir, 'savemode', 'twofiles');
+pop_saveset(Bab,   'filename', [ base '_desc-gedai_eeg.set' ],  'filepath', outdir, 'savemode', 'twofiles');
+pop_saveset(EOG,   'filename', [ base '_desc-eog_eeg.set' ],    'filepath', outdir, 'savemode', 'twofiles');
 
 % checks done once, on the pilot recording (docs/parameters.md section 14)
 if strcmp(mode, 'pilot')

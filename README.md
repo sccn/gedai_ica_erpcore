@@ -57,9 +57,8 @@ that was interrupted is simply started again.
    MATLAB settings in use to `env/matlab_setup.txt`.
 3. **Pilot** (one participant, one experiment, with the checks of section 14 of the
    parameter file). `bash code/run_matlab.sh "run_recording('sub-001','P3','pilot')"`.
-   Its report of November 27, 2026 is in `results/qc/pilot/`. The script that wrote it
-   left the repository on December 13, 2026 (`docs/decisions.md`, December 11, 2026).
-   It is in the history, at the tag `paper-2026-12-02`.
+   Compare the result with the archived November 27 report in
+   `results/qc/pilot/` using the commands below.
 4. **Preprocessing of the 240 recordings.**
    - Native GEDAI pipeline: `bash code/run_batch.sh native 3`
    - Controlled comparison, pipeline as written: `bash code/run_batch.sh controlled 4`
@@ -86,6 +85,8 @@ that was interrupted is simply started again.
    declared in `docs/decisions.md` on December 2, 2026) and the paired tables per
    experiment with their margin and the five EEGNet seeds
    (`code/python/paired_revision.py`, declared on December 11, 2026).
+   For the additional comparison without data rejection, follow the steps
+   below before building the manuscript.
 7. **Paper.** On any machine with tectonic: `bash paper/build.sh` writes
    `paper/main.pdf`. Every number of the text is read from `paper/numbers.tex`.
 
@@ -95,6 +96,89 @@ which read the recordings with EEGPrep and use `$GEDAI_ROOT/software/envs/eegpre
 Each script says in its first lines what it reads and writes, and with which
 interpreter.
 
+## Checking the pilot
+
+After step 3, run the following from the repository root. Use a fresh
+output directory for a new run. Existing epoch and decoding files are
+reused. The four versions are the common input, the two cleaning methods
+and the eye channels. The last command checks their trials, epoch lengths,
+decoding scores and the P3 effects against the archived report.
+
+```bash
+(
+set -eu
+export GEDAI_ROOT=${GEDAI_ROOT:-/mnt/v1/arno/project_gedai}
+export GEDAI_OUT=${GEDAI_OUT:-$GEDAI_ROOT}
+export GEDAI_VARIANT=written OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+cd code/python
+"$GEDAI_ROOT/software/envs/eegprep/bin/python" export_epochs.py --only sub-001 P3 --group controlled
+py="$GEDAI_ROOT/software/envs/m4d/bin/python"
+"$py" run_decoding.py --subjects sub-001 --experiments P3 --versions common ica gedai eog --jobs 4
+"$py" check_pilot.py
+)
+```
+
+## Checking ICA + ICLabel without data rejection
+
+The post hoc comparison of December 17 uses the same trials as native GEDAI.
+The ICA results use the name `nativeica`. The control that decodes the signal
+removed by ICA uses `removed_nativeica`. The individual steps are described in
+`code/python/run_nativeica.py`. The study queue in `code/run_nativeica.sh`
+also commits and pushes its tables to the configured Git remote. To reproduce
+the comparison locally on the compute server without publishing anything,
+use these commands after step 6. Set `GEDAI_ROOT` and `GEDAI_OUT` as in the
+main run. Keep the native GEDAI epochs and results in place.
+
+```bash
+(
+set -eu
+export GEDAI_ROOT=${GEDAI_ROOT:-/mnt/v1/arno/project_gedai}
+export GEDAI_OUT=${GEDAI_OUT:-$GEDAI_ROOT}
+export GEDAI_VARIANT=written OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+prep="$GEDAI_ROOT/software/envs/eegprep/bin/python"
+py="$GEDAI_ROOT/software/envs/m4d/bin/python"
+bash code/run_batch.sh nativeica 4
+cd code/python
+"$py" run_nativeica.py --qc
+"$prep" export_epochs.py --group nativeica --jobs 4
+"$prep" run_nativeica.py --artifacts --jobs 4
+"$py" run_nativeica.py --erp --jobs 4
+"$py" run_decoding.py --versions nativeica removed_nativeica --jobs 4
+"$py" run_nativeica.py --collect
+"$py" check_nativeica.py
+"$py" run_nativeica.py --stats --jobs 4
+"$py" check_nativeica_models.py
+"$py" make_paper_numbers.py
+)
+```
+
+To check the saved files without changing them, use the same `GEDAI_ROOT` and
+`GEDAI_OUT` as the run. From `code/python` in the m4d environment, run
+`python check_nativeica.py --stage partial` while decoding is in progress.
+After collection, the default check requires 280 cases for each of the input,
+both cleaned signals and both removed signals. An exclusion has its own result
+file. The check recounts flagged components, compares trial counts and events,
+reconstructs the folds and compares the score tables with the individual files.
+
+For the earlier stage without the removed signals, pass `--stage main` to
+collection, the data check, statistics and the model check. This writes tables
+for the cleaned signals only. The queue skips that intermediate publication
+when the tables already include controls. A failed task stops its batch after
+the other workers return. Rerun it after fixing the input. A successful retry
+clears its failure file, including when there are too few trials to decode.
+
+The separate `check_nativeica_models.py` needs only the participant and model
+tables. It fits the same random intercept model independently by profiling
+the ratio of participant to residual variance. It compares the mean difference
+and its standard error with the reported fit. Use `--stage main` for the 21
+models before the control results, or omit it to require both controls too.
+
+With the completed results in place, run `bash code/test_nativeica.sh` from
+the repository root with the same environment. It tests a failed command at
+each publication stage, a missing input followed by a retry, and missing
+control files and rows. It works on temporary copies and reads the original
+epochs without editing them. It does not publish anything.
+
 ## Seeds and repeatability
 
 One number, 20261126, seeds everything that no source fixes: the bootstrap over
@@ -102,13 +186,19 @@ participants and over trials, the cluster permutation tests, and MATLAB's genera
 the start of each recording. The EEGNet seed (108) and its settings are those of
 Kessler et al. Cross-validation folds are computed from the trial list with fixed
 seeds, so both cleaning methods use the same folds. Picard starts from the identity
-and uses no random number. Running the preprocessing of a recording twice gives the
-same files, and the decoding of the pilot recording was reproduced to the last digit.
-One thing depends on the machine: GEDAI's result changes slightly with the number of
-computing threads, so the study fixes 4 threads and a pool of 4 workers
-(`docs/decisions.md`, pilot, entry 2).
+and uses no random number. On the study machine the pilot reproduced all
+four sets of decoding scores exactly. GEDAI's overall SENSAI score varied
+slightly even when its cleaned samples, band scores and thresholds were
+identical. Thread count can affect the cleaned samples, so the study uses
+four threads and a pool of four workers (`docs/decisions.md`, pilot, entry 2).
 
-## Two things to know before reuse
+The original pipelines use EEGLAB's single precision option and store
+samples in a separate .fdt file. For the additional ICA arm, EEGLAB loaded
+the same filtered samples in double precision and saved the output in the
+.set file. The code reproduces these settings with a temporary copy of
+icadefs.m and local options. It leaves the user's preferences unchanged.
+
+## Before reuse
 
 - The frozen parameter file was never changed for a result. What changed after the
   freeze is in `docs/decisions.md`, including three faults of our own code that a

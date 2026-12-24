@@ -1,0 +1,24 @@
+outcome,family,comparison,version_a,version_b,n_groups_b_higher,n_groups,n_participants,n_values,mean_difference,ci_low,ci_high,p_mean_difference,p_experiment,converged
+EEGNet balanced accuracy,decoding,norejection,nativeica,nativegedai,3,7,40,278,-0.00844287,-0.013657,-0.00322872,0.00150551,0.00634597,True
+EEGNet balanced accuracy,decoding,icanorejection_filtered,nativeinput,nativeica,0,7,40,278,-0.00908956,-0.0129087,-0.0052704,3.09077e-06,0.283161,True
+EEGNet balanced accuracy,decoding,gedainative_filtered,nativeinput,nativegedai,0,7,40,278,-0.0174899,-0.023557,-0.0114227,1.60423e-08,0.00363455,True
+time-resolved accuracy after the baseline,decoding,norejection,nativeica,nativegedai,2,7,40,278,-0.00270907,-0.00484217,-0.000575977,0.0128034,2.25457e-05,True
+time-resolved accuracy after the baseline,decoding,icanorejection_filtered,nativeinput,nativeica,0,7,40,278,-0.00735477,-0.00939226,-0.00531729,1.49509e-12,2.70904e-11,True
+time-resolved accuracy after the baseline,decoding,gedainative_filtered,nativeinput,nativegedai,1,7,40,278,-0.0100527,-0.0124348,-0.00767052,1.32761e-16,3.13513e-18,True
+ERP effect over its measurement error,ERP,norejection,nativeica,nativegedai,4,7,40,278,0.131741,0.0213671,0.242115,0.0193153,7.75493e-14,True
+ERP effect over its measurement error,ERP,icanorejection_filtered,nativeinput,nativeica,2,7,40,278,-0.0738115,-0.194222,0.0465989,0.229574,7.49395e-07,True
+ERP effect over its measurement error,ERP,gedainative_filtered,nativeinput,nativegedai,5,7,40,278,0.0581259,-0.0994139,0.215666,0.469588,1.10686e-06,True
+ERP effect (microvolts),ERP,norejection,nativeica,nativegedai,3,7,40,278,-0.261892,-0.379168,-0.144616,1.20407e-05,1.33459e-10,True
+ERP effect (microvolts),ERP,icanorejection_filtered,nativeinput,nativeica,1,7,40,278,-0.181009,-0.280031,-0.0819869,0.000339994,2.94947e-06,True
+ERP effect (microvolts),ERP,gedainative_filtered,nativeinput,nativegedai,0,7,40,278,-0.442993,-0.594566,-0.291419,1.01471e-08,1.05019e-10,True
+ERP measurement error (microvolts),ERP,norejection,nativeica,nativegedai,0,7,40,278,-0.156251,-0.243101,-0.0694006,0.000421658,0.0346885,True
+residual blink ratio,artifacts,norejection,nativeica,nativegedai,4,6,40,238,-0.00891528,-0.0550343,0.0372037,0.704776,0.623765,True
+residual high-frequency power (dB),artifacts,norejection,nativeica,nativegedai,0,6,40,240,-5.02428,-6.13657,-3.91198,8.5046e-19,0.06934,True
+residual horizontal eye movement ratio,artifacts,norejection,nativeica,nativegedai,5,6,40,240,34.6736,-32.1946,101.542,0.30948,0.401179,True
+signal removed,artifacts,norejection,nativeica,nativegedai,6,6,40,240,0.267509,0.204491,0.330528,8.80687e-17,0.0428519,True
+"signal removed, median over channels",artifacts,norejection,nativeica,nativegedai,6,6,40,240,0.21464,0.160196,0.269083,1.10087e-14,0.0650954,True
+blink amplitude after cleaning (microvolts),artifacts,norejection,nativeica,nativegedai,1,6,40,238,-6.79936,-13.9325,0.333827,0.0617287,0.30245,True
+high-frequency power after cleaning (dB),artifacts,norejection,nativeica,nativegedai,0,6,40,240,-5.02427,-6.13656,-3.91198,8.4989e-19,0.0693532,True
+line noise at 60 Hz after cleaning (dB),artifacts,norejection,nativeica,nativegedai,2,6,40,240,-0.0654678,-0.361711,0.230775,0.664913,0.47656,True
+EEGNet accuracy from the removed signal,control,norejection,removed_nativeica,removed_nativegedai,0,7,40,278,-0.0345364,-0.0466801,-0.0223927,2.48823e-08,0.00565119,True
+time-resolved accuracy from the removed signal,control,norejection,removed_nativeica,removed_nativegedai,6,7,40,278,0.00594839,0.00190191,0.00999488,0.00396196,0.0400724,True

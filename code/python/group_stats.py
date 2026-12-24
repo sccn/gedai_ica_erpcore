@@ -175,12 +175,15 @@ def tsum(x: np.ndarray, tail: int = 1) -> float:
     return float(sum(t_values[cluster].sum() for cluster, p in zip(clusters, p_values) if p <= 0.05))
 
 
-def timecourse_row(experiment: str, comparison: str, version_a: str, version_b: str) -> dict | None:
-    """Group analysis of the time-resolved decoding of one experiment."""
-    file = TABLES / f"decoding_timecourses_{experiment}.csv"
-    if not file.exists():
-        return None
-    table = pd.read_csv(file)
+def timecourse_row(experiment: str, comparison: str, version_a: str, version_b: str, table: pd.DataFrame | None = None) -> dict | None:
+    """Group analysis of the time-resolved decoding of one experiment. The time
+    courses are read from the table of the experiment, or taken from `table` when it
+    is given (run_nativeica.py, which adds the versions of its own table)."""
+    if table is None:
+        file = TABLES / f"decoding_timecourses_{experiment}.csv"
+        if not file.exists():
+            return None
+        table = pd.read_csv(file)
     times = wave_columns(table)
     a = table[table["version"] == version_a].set_index("subject")[times]
     b = table[table["version"] == version_b].set_index("subject")[times]
@@ -208,13 +211,34 @@ def timecourse_row(experiment: str, comparison: str, version_a: str, version_b: 
     }
 
 
-def mixed_model(rows: pd.DataFrame, key: str) -> dict:
+def checked_reml(design):
+    """Check the optimum for the post hoc ICA arm (December 23 decision).
+
+    A convergence flag alone missed a better fit for ERP amplitude. Use the
+    restricted log likelihood only, keeping the first fit for numerical ties.
+    """
+    best = None
+    for method in (None, ["powell"]):
+        try:
+            fit = design.fit(reml=True, method=method)
+            if not fit.converged or not np.isfinite(fit.llf):
+                continue
+        except np.linalg.LinAlgError:
+            continue
+        if best is None or fit.llf > best.llf + 1e-6:
+            best = fit
+    if best is None:
+        raise RuntimeError("No converged mixed model with finite restricted log likelihood")
+    return best
+
+
+def mixed_model(rows: pd.DataFrame, key: str, *, verify_fit: bool = False) -> dict:
     """Mixed model of the participant differences: random intercept per participant,
     the experiment as a fixed factor with sum-to-zero coding, so that the intercept is
     the mean difference over the experiments."""
     design = smf.mixedlm(f"difference ~ C({key}, Sum)", rows, groups=rows["subject"])
-    model = design.fit(reml=True)
-    if not model.converged:  # the default optimizers stopped early: a slower one that uses no gradient
+    model = checked_reml(design) if verify_fit else design.fit(reml=True)
+    if not model.converged:  # original fallback for the earlier analyses
         model = design.fit(reml=True, method=["powell"])
     names = [name for name in model.params.index if name.startswith(f"C({key}")]
     factor = model.wald_test(np.eye(len(model.params))[[list(model.params.index).index(name) for name in names]], scalar=True)
