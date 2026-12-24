@@ -1,0 +1,26 @@
+{
+  "default": {
+    "container-title": {
+      "Journal of Neuroscience Methods": "J. Neurosci. Methods",
+      "IEEE Transactions on Biomedical Engineering": "IEEE Trans. Biomed. Eng.",
+      "Scientific Reports": "Sci. Rep.",
+      "Communications Biology": "Commun. Biol.",
+      "Scientific Data": "Sci. Data",
+      "IEEE Transactions on Signal Processing": "IEEE Trans. Signal Process.",
+      "Human Brain Mapping": "Hum. Brain Mapp.",
+      "Journal of Neural Engineering": "J. Neural Eng.",
+      "Journal of Machine Learning Research": "J. Mach. Learn. Res.",
+      "Nature Methods": "Nat. Methods",
+      "Electroencephalography and Clinical Neurophysiology": "Electroencephalogr. Clin. Neurophysiol.",
+      "Frontiers in Neuroscience": "Front. Neurosci.",
+      "IEEE Transactions on Neural Systems and Rehabilitation Engineering": "IEEE Trans. Neural Syst. Rehabil. Eng.",
+      "Neurophysiologie Clinique/Clinical Neurophysiology": "Neurophysiol. Clin.",
+      "Frontiers in Human Neuroscience": "Front. Hum. Neurosci.",
+      "Clinical Neurophysiology": "Clin. Neurophysiol.",
+      "Scandinavian Journal of Statistics": "Scand. J. Stat.",
+      "Journal of Pharmacokinetics and Biopharmaceutics": "J. Pharmacokinet. Biopharm.",
+      "Social Psychological and Personality Science": "Soc. Psychol. Personal. Sci.",
+      "Advances in Methods and Practices in Psychological Science": "Adv. Methods Pract. Psychol. Sci."
+    }
+  }
+}

@@ -55,6 +55,8 @@ OUTCOMES = {
     "time-resolved accuracy from the removed signal": ("removedsliding", 3),
 }
 COMPARISON = {"controlled": "c", "native": "nat"}
+# comparisons of the post hoc arm without rejection of data (run_nativeica.py), short name
+NOREJECTION = {"norejection": "m", "icanorejection_filtered": "icaf", "gedainative_filtered": "gedaif"}
 # the two variants of the shared preprocessing, as the tables name them
 VARIANT_TITLE = {"w": "With the early average reference (before clean\\_rawdata)", "n": "Without the early average reference (recording reference before clean\\_rawdata)"}
 # analyses of paired_revision.py: key, and the verdicts against the margin
@@ -216,6 +218,9 @@ def variant_numbers(variant: str) -> dict[str, str]:
     out[f"{variant}.qc.channels.fp"] = str(int(names.apply(lambda found: bool({"FP1", "FP2"} & set(found))).sum()))
     out[f"{variant}.qc.channels.peripheral"] = str(int(names.apply(lambda found: bool(PERIPHERAL & set(found))).sum()))
     out[f"{variant}.qc.rejected.median"] = number(quality["percent_data_rejected"].median(), 0)
+    # means next to the medians (asked on December 17, 2026)
+    out[f"{variant}.qc.channels.mean"] = number(quality["n_channels_removed"].mean(), 1)
+    out[f"{variant}.qc.rejected.mean"] = number(quality["percent_data_rejected"].mean(), 0)
     out[f"{variant}.qc.rejected.min"] = number(quality["percent_data_rejected"].min(), 0)
     out[f"{variant}.qc.rejected.max"] = number(quality["percent_data_rejected"].max(), 0)
     out[f"{variant}.qc.components.total"] = str(int(quality["ica_n_removed"].sum()))
@@ -452,6 +457,88 @@ def revision_numbers(variant: str) -> dict[str, str]:
     return out
 
 
+def nativeica_numbers() -> dict[str, str]:
+    """Numbers of the post hoc arm ICA + ICLabel without rejection of data (decision entry
+    of December 17, 2026), key prefix "nr.": GEDAI minus ICA + ICLabel on the same
+    filtered-only data and trials ("nr.m."), and each of the two against these data
+    ("nr.icaf.", "nr.gedaif."). Empty as long as the tables of run_nativeica.py do not
+    exist. The arm has no clean_rawdata, so it is the same for both variants."""
+    out: dict[str, str] = {}
+    file = RESULTS / "tables" / "nativeica_stats_paired.csv"
+    if not file.exists():
+        return out
+    paired = pd.read_csv(file)
+    for _, row in paired.iterrows():
+        short, digits = OUTCOMES[row["outcome"]]
+        key = f"nr.{NOREJECTION[row['comparison']]}.{short}.{row['group']}"
+        out[f"{key}.n"] = str(int(row["n"]))
+        out[f"{key}.a"] = number(row["mean_a"], digits)
+        out[f"{key}.b"] = number(row["mean_b"], digits)
+        out[f"{key}.diff"] = number(row["mean_difference"], digits, sign=True)
+        out[f"{key}.lo"] = number(row["ci_low"], digits, sign=True)
+        out[f"{key}.hi"] = number(row["ci_high"], digits, sign=True)
+        out[f"{key}.p"] = p_value(row["p_t"])
+        out[f"{key}.ph"] = p_value(row["p_holm"])
+        if "margin" in row and not pd.isna(row["margin"]):
+            out[f"{key}.margin"] = number(row["margin"], 3)
+    for (comparison, outcome), part in paired.groupby(["comparison", "outcome"]):
+        short, digits = OUTCOMES[outcome]
+        key = f"nr.{NOREJECTION[comparison]}.{short}"
+        out[f"{key}.ngroups"] = str(len(part))
+        out[f"{key}.nlower"] = str(int((part["mean_difference"] < 0).sum()))
+        out[f"{key}.nhigher"] = str(int((part["mean_difference"] > 0).sum()))
+        out[f"{key}.mindiff"] = number(part["mean_difference"].min(), digits, sign=True)
+        out[f"{key}.maxdiff"] = number(part["mean_difference"].max(), digits, sign=True)
+        for name, column in (("sig", "p_holm"), ("wsig", "p_wilcoxon_holm")):
+            significant = part[part[column] < 0.05]
+            out[f"{key}.{name}lower"] = name_list(significant.loc[significant["mean_difference"] < 0, "group"])
+            out[f"{key}.{name}higher"] = name_list(significant.loc[significant["mean_difference"] > 0, "group"])
+        if "verdict" in part and part["verdict"].notna().any():
+            for verdict, name in VERDICTS.items():
+                groups = list(part.loc[part["verdict"] == verdict, "group"])
+                out[f"{key}.n{name}"] = str(len(groups))
+                out[f"{key}.{name}"] = name_list(groups)
+            out[f"{key}.minmargin"] = number(part["margin"].min(), 3)
+            out[f"{key}.maxmargin"] = number(part["margin"].max(), 3)
+    for _, row in pd.read_csv(RESULTS / "tables" / "nativeica_stats_across.csv").iterrows():
+        short, digits = OUTCOMES[row["outcome"]]
+        key = f"nr.{NOREJECTION[row['comparison']]}.{short}.all"
+        out[f"{key}.nvalues"] = str(int(row["n_values"]))
+        out[f"{key}.nparticipants"] = str(int(row["n_participants"]))
+        out[f"{key}.diff"] = number(row["mean_difference"], digits, sign=True)
+        out[f"{key}.lo"] = number(row["ci_low"], digits, sign=True)
+        out[f"{key}.hi"] = number(row["ci_high"], digits, sign=True)
+        out[f"{key}.pt"] = p_text(row["p_mean_difference"])
+        out[f"{key}.pexpt"] = p_text(row["p_experiment"])
+        out[f"{key}.nbh"] = str(int(row["n_groups_b_higher"]))
+        out[f"{key}.ngroups"] = str(int(row["n_groups"]))
+        unsigned(out, key, row["mean_difference"], row["ci_low"], row["ci_high"], digits)
+    # means over the groups of each side, and shares of the signal as percentages
+    for (comparison, outcome), part in paired.groupby(["comparison", "outcome"]):
+        short, digits = OUTCOMES[outcome]
+        key = f"nr.{NOREJECTION[comparison]}.{short}.all"
+        out[f"{key}.a"] = number(part["mean_a"].mean(), digits)
+        out[f"{key}.b"] = number(part["mean_b"].mean(), digits)
+        if short in ("removed", "removedmedian"):
+            out[f"{key}.apct"] = number(100 * part["mean_a"].mean(), 0)
+            out[f"{key}.bpct"] = number(100 * part["mean_b"].mean(), 0)
+    quality = RESULTS / "qc" / "recordings_nativeica.csv"
+    if quality.exists():
+        table = pd.read_csv(quality)
+        out["nr.qc.n"] = str(len(table))
+        out["nr.qc.capped"] = str(int(table["rank_capped"].sum()))
+        out["nr.qc.rank"] = name_list(sorted(table["rank"].unique()))
+        out["nr.qc.components"] = str(int(table["n_components"].sum()))
+        out["nr.qc.flagged"] = str(int(table["n_removed"].sum()))
+        out["nr.qc.eye"] = str(int(table["n_removed_eye"].sum()))
+        out["nr.qc.muscle"] = str(int(table["n_removed_muscle"].sum()))
+        out["nr.qc.none"] = str(int((table["n_removed"] == 0).sum()))
+        out["nr.qc.flagged.median"] = number(table["n_removed"].median(), 0)
+        out["nr.qc.removed.median"] = number(table["signal_removed"].median(), 2)
+        out["nr.qc.runtime"] = number(table["seconds_total"].median(), 1)
+    return out
+
+
 def experiment_table(experiment: str) -> str:
     """LaTeX table of one experiment, variant with the early average reference."""
     summary = read("w", "summary_table.csv")
@@ -527,6 +614,10 @@ def main() -> None:
     for variant in SUFFIX:
         numbers.update(variant_numbers(variant))
         numbers.update(revision_numbers(variant))
+    numbers.update(nativeica_numbers())
+    # Fixed bibliographic snapshot, independent of the EEG results.
+    citations = pd.read_csv(study.REPO / "env" / "gedai_citations_20261223.csv")
+    numbers["gedai.citations"] = str(citations["citing_work"].nunique())
     (PAPER / "tables").mkdir(parents=True, exist_ok=True)
     lines = ["% Written by code/python/make_paper_numbers.py from the tables of results/. Do not edit."]
     lines += [f"\\setnum{{{key}}}{{{value}}}" for key, value in sorted(numbers.items())]

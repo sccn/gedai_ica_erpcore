@@ -94,8 +94,8 @@ for k = 1:nFolds
     % section 7, as for the main analysis
     Aab = after_branch(A);
     Bab = after_branch(B);
-    pop_saveset(Aab, 'filename', sprintf('%s_desc-icasealed%d_eeg.set', base, k),   'filepath', outdir);
-    pop_saveset(Bab, 'filename', sprintf('%s_desc-gedaisealed%d_eeg.set', base, k), 'filepath', outdir);
+    pop_saveset(Aab, 'filename', sprintf('%s_desc-icasealed%d_eeg.set', base, k),   'filepath', outdir, 'savemode', 'twofiles');
+    pop_saveset(Bab, 'filename', sprintf('%s_desc-gedaisealed%d_eeg.set', base, k), 'filepath', outdir, 'savemode', 'twofiles');
 
     fold.test_samples                = test;
     fold.ica_n_removed               = qcA.n_removed;

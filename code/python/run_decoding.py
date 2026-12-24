@@ -9,6 +9,12 @@ Native pipelines (section 10). The folds are drawn on the complete trial list of
 recording and each pipeline uses its kept trials inside them:
     nativegedai, nativeinput, nativeeog, removed_nativegedai   all trials
     ica_native          arm A (the native EEGLAB pipeline) on its kept trials
+Post hoc arm without rejection of data (docs/decisions.md, December 17, 2026), on the
+trials and folds of nativeinput, as nativegedai:
+    nativeica           ICA and ICLabel on the filtered-only data, all trials
+    removed_nativeica   what it removed (control)
+These two are decoded only when named with --versions, and --collect leaves them out,
+so the tables of the study do not change. run_nativeica.py collects them.
 
 One task is one participant, experiment and version. It writes one file in
 derivatives/outcomes/decoding/ and is skipped when the file exists. The epochs are read
@@ -50,13 +56,14 @@ SUBJECTS = [f"sub-{number:03d}" for number in range(1, 41)]
 CONTROLLED = ["ica", "gedai", "common", "eog", "removed_ica", "removed_gedai"]
 NATIVE = ["nativegedai", "nativeinput", "nativeeog", "removed_nativegedai", "ica_native"]
 VARIANT_FREE = NATIVE[:4]  # these do not depend on the variant of the controlled pipeline
+NATIVE_POSTHOC = ["nativeica", "removed_nativeica"]  # post hoc, December 17, 2026: variant free as well
 
 
 def result_file(subject: str, experiment: str, version: str, failed: bool = False, seed: int = decoding.EEGNET_SEED) -> Path:
     """File of one task. The versions of the native GEDAI pipeline are computed once,
     in the folder of the pipeline as written, and read from there by every variant.
     The planned seed has no mark in the name, as before."""
-    folder = NATIVE_OUTDIR if version in VARIANT_FREE else OUTDIR
+    folder = NATIVE_OUTDIR if version in VARIANT_FREE + NATIVE_POSTHOC else OUTDIR
     mark = "" if seed == decoding.EEGNET_SEED else f"_seed{seed}"
     return folder / f"{subject}_{experiment}_{version}{mark}.{'failed.txt' if failed else 'json'}"
 
@@ -89,7 +96,7 @@ def usable_folds(folds: list[tuple[np.ndarray, np.ndarray]], labels: np.ndarray)
 def load_task(subject: str, experiment: str, version: str, seed: int = decoding.EEGNET_SEED) -> dict:
     """Data, labels and folds of one task."""
     task = study.EXPERIMENTS[experiment]["task"]
-    native = version in NATIVE
+    native = version in NATIVE + NATIVE_POSTHOC
     reference_desc = "nativeinput" if native else "common"
     reference, counts = study.load_epochs(subject, experiment, reference_desc)
     if min(counts.values()) < decoding.MIN_TRIALS_PER_CLASS:
@@ -104,9 +111,9 @@ def load_task(subject: str, experiment: str, version: str, seed: int = decoding.
 
     if version in ("common", "nativeinput"):
         x = reference.get_data(copy=True)
-    elif version in ("ica", "gedai", "eog", "nativegedai", "nativeeog"):
+    elif version in ("ica", "gedai", "eog", "nativegedai", "nativeeog", "nativeica"):
         x = data(version)
-    elif version in ("removed_ica", "removed_gedai", "removed_nativegedai"):
+    elif version in ("removed_ica", "removed_gedai", "removed_nativegedai", "removed_nativeica"):
         x = reference.get_data(copy=True) - data(version.removeprefix("removed_"))
     elif version == "ica_native":
         # arm A on its own kept trials, inside the folds of the complete trial list
@@ -165,7 +172,7 @@ def run_task(subject: str, experiment: str, version: str, force: bool = False, s
             "experiment": experiment,
             "version": version,
             "seed": seed,
-            "pipeline": "native" if version in NATIVE else "controlled",
+            "pipeline": "native" if version in NATIVE + NATIVE_POSTHOC else "controlled",
             "n_trials": loaded["n_trials"],
             "decoded": loaded["x"] is not None,
         }
@@ -229,6 +236,8 @@ def collect() -> None:
         borrowed += sum(file.parent != NATIVE_OUTDIR for file in native) if more else 0
     if borrowed:
         print(f"{borrowed} result files are those of the earlier run in {study.ROOT} (not computed again yet)")
+    # the post hoc arm of December 17, 2026 has its own tables (run_nativeica.py)
+    files = [file for file in files if file.stem.split("_", 2)[2] not in NATIVE_POSTHOC]
     reports = [json.loads(file.read_text()) for file in files]
     outdir = study.TABLES
     outdir.mkdir(parents=True, exist_ok=True)

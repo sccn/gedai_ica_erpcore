@@ -757,3 +757,221 @@ Written before any number of the rerun is used in a table of this repository.
      sample, and their scores did not change. Not checked: the other changed
      recordings, and whether the code of today gives the scores of December 2 again
      from the epochs of December 2.
+
+## December 17, 2026: a post hoc arm, ICA + ICLabel without rejection of data (the senior author), declared before any of its outcomes
+
+The senior author read the paper of December 17, 2026 (commit `f88aaeb`) and wrote on the native
+comparison: "Here we should also remove clean raw data from EEGLAB so it is fair for
+ICA. So zero cleaning for both GEDAI and ICA." The native comparison of section 10 of
+the parameter file mixes two things: the cleaning method, and the rejection of data by
+clean_rawdata, which only the EEGLAB pipeline has. The entry of December 2 (point 4)
+named the missing arm and left it out because it was not specified. It is now asked
+for. Everything below was written before the arm was computed on any recording, and
+after every other outcome of the study was known: the arm is post hoc and the paper
+must say so. No existing table, figure or number is computed again or changed.
+
+1. **Definition.** Name of the version: `nativeica`. Its input is the input of the
+   native GEDAI pipeline, from the same code (`common_stream(RAW, 'native')`): the
+   events with the 26 ms shift of the visual stimuli, 256 Hz, the 30 scalp channels,
+   the 0.5 Hz high-pass, no DC removal, no clean_rawdata. No sample and no channel is
+   removed. Then the average reference of the 30 channels (`after_branch`, which here
+   only re-references because no channel is missing), which is the saved file
+   `desc-nativeinput`, the filtered-only data. Each recording is checked against that
+   saved file. ICA needs referenced data of known rank: arm A of the study also
+   receives data in average reference (step 9 of the common stream) with the rank
+   passed to Picard. Then `arm_ica.m` unchanged: Picard in Infomax mode (`'mode',
+   'standard'`), at most 500 iterations, `'pca'` set to the rank, ICLabel with its
+   default classifier, removal of the components with a probability of Muscle or of
+   Eye of 0.90 or more, `rng(20261126, 'twister')` before Picard and again after
+   ICLabel. Then `after_branch` as for every version. Four threads, as arm A.
+2. **Rank.** Measured with the rule of step 10 (the smaller of the number of
+   eigenvalues of the covariance above 1e-7 and of MATLAB's `rank`). The common stream
+   stops when the rank is not the number of channels minus one, because clean_rawdata
+   has removed the channels that could lower it. Here nothing was removed, so a
+   recording with a lower rank is not a failure: ICA runs with the measured rank, and
+   the rank of every recording is in the quality table. A rank above 29 stops the
+   recording.
+3. **Checks recorded for every recording.** The largest difference between the input
+   computed now and the saved filtered-only file. The largest difference between what
+   was removed and the back-projection of the flagged components, so that the output
+   is known to differ from the input by these components only. Samples, channels and
+   events equal to the input. Number of components, iterations and last gradient norm
+   of Picard, the ICLabel probabilities, the components removed per class, the share
+   of the signal removed, the time taken.
+4. **Trials, folds, seeds.** All trials, as for the native GEDAI pipeline and the
+   filtered-only data: the trial list of `nativeinput`, and a participant enters an
+   experiment with at least 10 trials in each class. The epochs are cut with EEGPrep by
+   the same code, and must hold the events of the `nativeinput` epochs on disk. The
+   folds and the EEGNet seed (108, the planned one) are those of `nativeinput` and
+   `nativegedai`. The bootstrap draws over trials of the ERP measurement error are
+   those of the native versions (same seed), and the script checks that it finds the
+   ERP and artifact rows of `nativegedai` again, to the printed digit.
+5. **Outcomes.** EEGNet balanced accuracy and time-resolved accuracy after the
+   baseline, the ERP effect in microvolts, its measurement error and their ratio, the
+   difference waves. Artifact measures of section 9.3 against the shared input
+   (residual blink ratio, horizontal eye movement ratio, power between 70 and 110 Hz
+   relative to before, share of the signal removed over all channels and in the
+   median channel) and the levels after cleaning (blink amplitude, power between 70
+   and 110 Hz, line noise). Because the two versions now have the same input and the
+   same samples, the ratio measures are defined for this comparison, which they were
+   not for the native comparison of section 10. Control: decoding of the signal
+   removed by ICA (`removed_nativeica`), as `removed_nativegedai`, set to 0.5 when
+   nothing was removed. It is computed last.
+6. **Statistics.** The same functions as the study (`group_stats.py`): mean
+   difference, 95% percentile bootstrap interval over participants (20,000 draws),
+   Cohen's dz, paired t-test, Wilcoxon signed-rank test, Holm over the seven
+   experiments (or the six types of recording) inside each outcome and comparison for
+   both tests, mixed model across experiments with the test of the factor. Direction
+   as in the study: GEDAI minus ICA + ICLabel (`nativegedai` minus `nativeica`). For
+   the two decoders the margin rule of December 11 (10% of the mean accuracy above
+   chance, verdict read on the 95% interval) is applied with the planned seed. Each
+   version is also compared with the filtered-only data (`nativeica` minus
+   `nativeinput`, and `nativegedai` minus `nativeinput` computed again as a check of
+   the post hoc table of December 2), for the two decoders, the ERP effect and its
+   ratio to the measurement error. Time courses: T-sum of each version with the
+   bootstrap interval of the difference, and the two-sided cluster test of the
+   difference. All of it is secondary and post hoc. No correction across outcomes.
+7. **Not done.** No added EEGNet seed for this arm (one seed, as for every version
+   but the two arms). No leakage test. No second analysis: the arm has no
+   clean_rawdata and no early reference, so it is the same for both analyses. The
+   existing native EEGLAB pipeline (`ica_native`, with clean_rawdata) and its tables
+   stay as they are.
+8. **Files.** Code: `code/matlab/run_native_ica.m`, step `nativeica` of
+   `run_batch.m`, group `nativeica` of `export_epochs.py`, versions `nativeica` and
+   `removed_nativeica` of `run_decoding.py` (not part of its default list and left out
+   of its collect step, so `decoding_scores.csv` does not change),
+   `code/python/run_nativeica.py` (quality table, artifact and ERP measures, collect,
+   statistics) and `code/run_nativeica.sh` (the queue on the compute server). New tables only:
+   `results/qc/recordings_nativeica.csv` and `results/tables/nativeica_*.csv`.
+   Recordings in `derivatives/<subject>/` as `desc-nativeica`, epochs and result files
+   next to those of the rerun of December (`GEDAI_OUT`), under new names.
+9. **Three details added the same day, before the arm was computed on any recording.**
+   (a) When no component is flagged, the output is the input, bit for bit: the second
+   average reference of `after_branch` is not applied, because on data already in
+   average reference it only adds rounding noise, and the control that decodes the
+   removed signal tests for an exact zero before it sets the accuracy to 0.5. Arm A of
+   the controlled analysis has the same property (its input and its output pass through
+   the same steps). When components are removed, `after_branch` is applied as written.
+   (b) Tolerances of the two checks of point 3, as shares of the RMS of the recording:
+   1e-4 for the input against the saved file (the recording stops above it), 1e-3 for
+   what was removed against the back-projection of the flagged components (the pilot
+   stops above it, and the value of every recording is in the quality table). Both are
+   far above the rounding of single precision and far below any real difference.
+   (c) The queue runs the pilot (sub-001, P3: the checks of point 3, samples, channels,
+   events, and epochs equal in trials to those of `nativeinput` and `nativegedai`) and
+   stops if one check fails, before the other 239 recordings are computed.
+10. **The input of the ICA is the saved filtered-only file, and the tolerance of its
+   check is 1% (same day, after the first batch stopped, before any outcome of the
+   arm).** The senior author signed in to MATLAB on the compute server, the pilot passed, and the batch stopped
+   in 114 of the 240 recordings on the check of point 9 (b): the input computed again
+   differed from the saved filtered-only file by more than 1e-4 of the RMS. The
+   tolerance was wrong, not the data. Over the 240 recordings the largest difference is
+   about 0.001 microvolt for a signal of about 19 microvolts RMS (median 0.0013 in the
+   126 that passed and 0.0014 in the 114 that stopped), so 1e-4 of the RMS sat in the
+   middle of the values and split the recordings in two. The pilot recording was just
+   under it (7.6e-5), which hid the problem. The size fits the rounding of single
+   precision at the size of the DC offset of the BioSemi recordings (tens of
+   millivolts, which the native steps do not remove before the filter). This cause is
+   likely and was not verified. Two changes. (a) The check stops above 1e-2 of the RMS:
+   another filter, reference or sample would differ by the size of the signal. The
+   difference of every recording stays in the quality table. (b) The ICA runs on the
+   data of the saved filtered-only file itself, the data the arm is compared with. What
+   the arm removes is then exactly the saved file minus the output, which the control
+   of the removed signal and its test for an exact zero need. The steps computed again
+   stay as a check. The 126 recordings already cleaned were computed on the input
+   computed again: their files are deleted and all 240 are computed with the one rule.
+   Seen before this change: the quality table of those 126 recordings (330 of 3,654
+   components removed, a median share of the signal removed of 0.48). No epoch, ERP
+   measure, artifact measure or decoding score of the arm existed.
+11. **Rank of 29 when the 30th eigenvalue is rounding (same day, after the second
+   batch, before any outcome of the arm).** The second batch cleaned 232 of the 240
+   recordings and stopped the other 8 on the rule of point 2 ("a rank above 29 stops
+   the recording"): sub-004 N400, sub-016 N400, sub-029 N170, sub-030 N2pc, sub-030
+   N400, sub-035 N170, sub-036 N2pc and sub-037 N2pc measured a rank of 30. Data in
+   average reference of 30 channels have 29 dimensions at most, so 30 cannot be their
+   rank. Checked on the saved filtered-only files: each of the 8 holds a channel of very
+   large amplitude (largest sample 30,000 to 500,000 microvolts, which nothing removes
+   in this arm), and its 30th eigenvalue is 1e-7 to 1e-5 against 2 to 19 for the 29th.
+   It is the rounding of single precision of the average reference, and it passes the
+   threshold of 1e-7 of step 10, which was set for data that clean_rawdata has cleaned.
+   In two ordinary recordings the 30th eigenvalue is 1e-11. Change: when the measured
+   rank is 30 and the 30th eigenvalue is below 1e-4 of the 29th, the rank passed to
+   Picard is 29, and the quality table says so (`rank_capped`). A 30th eigenvalue that
+   is not that small still stops the recording. The rule changes nothing for the 232
+   recordings already cleaned (all of rank 29), which are kept. Seen before this change,
+   beyond point 10: the quality table of the 232 recordings (574 of 6,728 components
+   removed, none in 4 recordings, a median share of the signal removed of 0.49). No
+   epoch, ERP measure, artifact measure or decoding score of the arm existed.
+
+
+## December 23, 2026. Numerical check of the post hoc arm without data rejection
+
+After the main tables were available at `3cc6fb0`, we rebuilt the paired tests
+and the mixed models from the participant values. Two default fits needed the
+existing Powell fallback. Both agreed with a separate calculation that maximized
+the restricted likelihood over the ratio of participant variance to residual
+variance. That check also found a problem in a fit that reported convergence.
+
+For the ERP effect in microvolts, native GEDAI minus ICA without rejection,
+the default fit had restricted log likelihood −387.929619 and variance ratio
+0.039812. Powell and Nelder–Mead both reached −387.746882, with variance ratios
+0.014214 and 0.014218. The separate calculation gave 0.014214. The mean
+difference went from −0.261772 to −0.261892 microvolts and the 95% interval
+from [−0.386916, −0.136627] to [−0.379168, −0.144616]. Both p values are
+below 0.001. This affects the numerical fit of the same model.
+
+For every mixed model of this post hoc arm, including its pending control, check
+the default fit against Powell. Use a converged fit with finite log likelihood.
+Retain the default when both converge and the improvement in restricted log
+likelihood is at most 0.000001, to avoid changes from rounding. Fail if neither
+fit is usable. This rule is independent of the direction, effect size and p value.
+Keep the original fitting rule for all earlier analyses. No outcome, participant,
+seed, margin or statistical model changes.
+
+## December 23, 2026. Reproducing the pilot from a clean clone
+
+The November run saved separate EEGLAB headers and data (option_savetwofiles
+was 1 in env/matlab_setup.txt). With the current EEGLAB preferences the
+pilot wrote five self-contained .set files. EEGPrep read them, but running
+qc_table.py on this participant and task reported all five outputs missing
+because it also checks the .fdt files. Specify the original two-file storage
+mode at each pop_saveset call. This changes only the storage format and
+does not edit anyone's EEGLAB preferences. Test against the original
+sample arrays, published measurements and decoder results on sub-001 P3.
+Keep the archived results in place even if a diagnostic differs.
+
+The citation count in the Introduction was not tied to an index. On
+December 23, 2026 the OpenAlex work W4414890567 for DOI
+10.1101/2025.10.04.680449 had 18 citations. The list at
+https://api.openalex.org/works?filter=cites:W4414890567 contained 18
+distinct records. The Crossref record returned 12. These indexes differ.
+Name OpenAlex and the date, use the distinct IDs in
+env/gedai_citations_20261223.csv, and avoid a blanket priority claim.
+This count is bibliographic information and says nothing about efficacy.
+
+**Correction for the post hoc ICA arm.** The file check above applies to
+the original arms. On December 23 the extra test of the December 17 arm
+found a different format. All 240 archived nativeica outputs are single
+files. The earlier EEGLAB preferences had option_single, option_savetwofiles
+and option_saveasstruct all set to 0. With those settings an isolated run
+reproduced the archived P3 ICA array and component probabilities exactly.
+The same saved input with the current single precision settings produced a
+slightly different array and took two fewer Picard iterations. Casting the
+archived result to single precision did not recover that array. Reproduce
+the December 17 settings for this arm only. Check the default precision of
+the original pipelines too. No outcome is used to select a setting.
+
+At a4af8e1 a temporary copy of the pinned icadefs script selected the
+EEGLAB precision and save options for each analysis. Checked sub-001 P3,
+sub-004 N400 (rank capped) and sub-019 MMN (nothing flagged). All three
+ICA arrays, component probabilities and iteration counts matched the
+December 17 files exactly. The first two had five and two flagged components.
+The controlled P3 sample arrays still matched after the three ICA runs.
+The settings reverted after a forced input error and after each successful
+recording. The host preferences file kept the same SHA256.
+
+The global SENSAI diagnostic did not repeat exactly. On the fixed P3 input,
+four consecutive calls to arm_gedai in the same MATLAB session gave scores
+of 35.994619, 36.013686, 35.995096 and 36.092995. Maximum differences in the
+returned samples, scores by band and thresholds were all zero. This test
+does not identify the cause. The study does not rank methods by SENSAI.

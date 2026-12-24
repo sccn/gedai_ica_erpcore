@@ -3,6 +3,8 @@
 # processes side by side (code/matlab/run_batch.m). Start it inside tmux:
 #   tmux new -d -s gedai-native "bash code/run_batch.sh native 3"
 # Steps: controlled (common stream and both arms), native (native GEDAI pipeline),
+# nativeica (ICA and ICLabel without rejection of data, post hoc, after native: no pool,
+# so each process uses 4 threads),
 # loss (channels, data and events removed, for three channel thresholds),
 # lossnoref (the same count without the average reference before clean_rawdata),
 # leakage (sealed versions of both arms on the 40 N170 recordings, after controlled).
@@ -12,7 +14,7 @@
 # Each process uses up to 4 threads, and 4 pool workers during GEDAI. The machine is
 # shared: check uptime first and leave about eight of the 32 cores free.
 set -uo pipefail
-[ $# -eq 2 ] || { echo "usage: $0 <controlled|native|loss|lossnoref|leakage> <number of processes>" >&2; exit 2; }
+[ $# -eq 2 ] || { echo "usage: $0 <controlled|native|nativeica|loss|lossnoref|leakage> <number of processes>" >&2; exit 2; }
 STEP=$1
 N=$2
 REPO=$(cd "$(dirname "$0")/.." && pwd)
